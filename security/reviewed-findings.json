@@ -1,11 +1,25 @@
 {
-  "reviewed_on": "2026-12-27",
+  "reviewed_on": "2026-12-31",
   "review_expires": "2027-01-26",
   "npm_root": {
-    "advisories": ["GHSA-3g3m-2fjr-6pw4", "GHSA-g3hv-75wg-m249", "GHSA-c859-jr93-m5j4"],
+    "advisories": [
+      "GHSA-3g3m-2fjr-6pw4",
+      "GHSA-c859-jr93-m5j4",
+      "GHSA-g3hv-75wg-m249",
+      "GHSA-ph72-6qx5-m2gq",
+      "GHSA-w4g8-mp59-hhc3"
+    ],
     "direct_package": "firebase-tools",
     "version": "16.0.1",
-    "reason": "Moderate transitive glob/minimatch findings in local development CLI. No compatible change was proposed by npm audit fix --dry-run. Do not force the suggested downgrade to Firebase CLI 13.11.2 or override incompatible major APIs. Review again by expiry."
+    "reason": "Reviewed 2026-12-31: filesystem enumeration/ignore integrity and denial-of-service findings in local/CI Firebase CLI dependencies only. Firebase CLI 16.0.1 remains the latest registry release and requires glob 14.x; archiver/exegesis retain glob 10.x. Patched glob 15.0.14 is outside these supported ranges. Do not force an incompatible override or downgrade to CLI 13.11.2. Run CLI only on trusted project trees. Application requests do not invoke this Node CLI; publication secret scans use Git/Python rather than glob ignore behavior. See security/README.md. Review expiry is unchanged.",
+    "fixed_advisories": [
+      {
+        "id": "GHSA-h4px-73qx-fmc4",
+        "package": "tar",
+        "locked_version": "8.2.3",
+        "reason": "Compatible transitive patch; advisory affects 8.2.0 through 8.2.1."
+      }
+    ]
   },
   "python": [
     {

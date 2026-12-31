@@ -180,7 +180,7 @@ Application source is licensed under the [MIT License](LICENSE), selected by the
 - Native local mode is unauthenticated and must remain loopback-only; private multi-user behavior is opt-in. Cloud IAM, real hosted identity and internet webhooks still need staging verification.
 - OCR/RAG evaluation datasets are small; recognition, retrieval scores and citation validation are not general accuracy or semantic-truth guarantees.
 - Firestore aggregate reads, growing receipts/root indexes and emulator export durability limit scale. Limits/alerts are not spending caps.
-- Reviewed Firebase CLI and Pillow advisories remain. Dependency findings, review expiry and mitigations are documented; the project is not claimed vulnerability-free.
+- Reviewed Firebase CLI and Pillow advisories remain. Current findings, review expiry and mitigations are recorded in [the security review](security/README.md); the project is not claimed vulnerability-free.
 - Linux containers, hosted deployments and complete screen-reader/physical-device review remain unverified. Local Compose uses port 5174 and cannot run beside the authenticated Vite server on that port.
 - The preferred future deployment is Vercel frontend plus a full Linux backend on Cloud Run. **Cloud Run requires a billing account even within free quotas.** No billing, deployment or cloud resources have been enabled. [Feasibility and costs](docs/DEPLOYMENT-FEASIBILITY.md).
 
