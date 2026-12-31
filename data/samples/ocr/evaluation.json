@@ -1,0 +1,1300 @@
+{
+  "engine": {
+    "available": true,
+    "version": "tesseract v5.5.6.20261219",
+    "message": "Local English OCR ready."
+  },
+  "summary": {
+    "original": {
+      "correct": 34,
+      "incorrect": 0,
+      "missing": 9,
+      "labelled_fields": 43,
+      "accuracy_percent": 79.07,
+      "false_positives": 0,
+      "mean_duration_ms": 1440,
+      "failed_images": 0
+    },
+    "contrast": {
+      "correct": 35,
+      "incorrect": 0,
+      "missing": 8,
+      "labelled_fields": 43,
+      "accuracy_percent": 81.4,
+      "false_positives": 0,
+      "mean_duration_ms": 1489,
+      "failed_images": 0
+    },
+    "threshold": {
+      "correct": 35,
+      "incorrect": 0,
+      "missing": 8,
+      "labelled_fields": 43,
+      "accuracy_percent": 81.4,
+      "false_positives": 0,
+      "mean_duration_ms": 1498,
+      "failed_images": 0
+    },
+    "auto": {
+      "correct": 35,
+      "incorrect": 0,
+      "missing": 8,
+      "labelled_fields": 43,
+      "accuracy_percent": 81.4,
+      "false_positives": 0,
+      "mean_duration_ms": 1892,
+      "failed_images": 0
+    }
+  },
+  "cases": [
+    {
+      "file": "successful-upi.png",
+      "strategy": "original",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": 124550,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-UPI-6001",
+          "actual": "FICTION-UPI-6001",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": "UPI P2P",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 930,
+      "selected": "original"
+    },
+    {
+      "file": "successful-upi.png",
+      "strategy": "contrast",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": 124550,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-UPI-6001",
+          "actual": "FICTION-UPI-6001",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": "UPI P2P",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1082,
+      "selected": "contrast"
+    },
+    {
+      "file": "successful-upi.png",
+      "strategy": "threshold",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": 124550,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-UPI-6001",
+          "actual": "FICTION-UPI-6001",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": "UPI P2P",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1545,
+      "selected": "threshold"
+    },
+    {
+      "file": "successful-upi.png",
+      "strategy": "auto",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": 124550,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-UPI-6001",
+          "actual": "FICTION-UPI-6001",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": "UPI P2P",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1507,
+      "selected": "contrast"
+    },
+    {
+      "file": "failed-upi.png",
+      "strategy": "original",
+      "fields": {
+        "amount_paise": {
+          "expected": 209900,
+          "actual": 209900,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-FAIL-6002",
+          "actual": "FICTION-FAIL-6002",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": "UPI P2P",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "failed",
+          "actual": "failed",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1300,
+      "selected": "original"
+    },
+    {
+      "file": "failed-upi.png",
+      "strategy": "contrast",
+      "fields": {
+        "amount_paise": {
+          "expected": 209900,
+          "actual": 209900,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-FAIL-6002",
+          "actual": "FICTION-FAIL-6002",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": "UPI P2P",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "failed",
+          "actual": "failed",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1131,
+      "selected": "contrast"
+    },
+    {
+      "file": "failed-upi.png",
+      "strategy": "threshold",
+      "fields": {
+        "amount_paise": {
+          "expected": 209900,
+          "actual": 209900,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-FAIL-6002",
+          "actual": "FICTION-FAIL-6002",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": "UPI P2P",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "failed",
+          "actual": "failed",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1188,
+      "selected": "threshold"
+    },
+    {
+      "file": "failed-upi.png",
+      "strategy": "auto",
+      "fields": {
+        "amount_paise": {
+          "expected": 209900,
+          "actual": 209900,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-FAIL-6002",
+          "actual": "FICTION-FAIL-6002",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": "UPI P2P",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "failed",
+          "actual": "failed",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1683,
+      "selected": "contrast"
+    },
+    {
+      "file": "card-payment.jpg",
+      "strategy": "original",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": 124550,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-CARD-6003",
+          "actual": "FICTION-CARD-6003",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "Debit card",
+          "actual": "Debit card",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "merchant": {
+          "expected": "Paper Kite Books",
+          "actual": "Paper Kite Books",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1197,
+      "selected": "original"
+    },
+    {
+      "file": "card-payment.jpg",
+      "strategy": "contrast",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": 124550,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-CARD-6003",
+          "actual": "FICTION-CARD-6003",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "Debit card",
+          "actual": "Debit card",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "merchant": {
+          "expected": "Paper Kite Books",
+          "actual": "Paper Kite Books",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1584,
+      "selected": "contrast"
+    },
+    {
+      "file": "card-payment.jpg",
+      "strategy": "threshold",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": 124550,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-CARD-6003",
+          "actual": "FICTION-CARD-6003",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "Debit card",
+          "actual": "Debit card",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "merchant": {
+          "expected": "Paper Kite Books",
+          "actual": "Paper Kite Books",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1593,
+      "selected": "threshold"
+    },
+    {
+      "file": "card-payment.jpg",
+      "strategy": "auto",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": 124550,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-CARD-6003",
+          "actual": "FICTION-CARD-6003",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "Debit card",
+          "actual": "Debit card",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "merchant": {
+          "expected": "Paper Kite Books",
+          "actual": "Paper Kite Books",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 2137,
+      "selected": "original"
+    },
+    {
+      "file": "blurry.png",
+      "strategy": "original",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "reference": {
+          "expected": "FICTION-UPI-6001",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 2201,
+      "selected": "original"
+    },
+    {
+      "file": "blurry.png",
+      "strategy": "contrast",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "reference": {
+          "expected": "FICTION-UPI-6001",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1837,
+      "selected": "contrast"
+    },
+    {
+      "file": "blurry.png",
+      "strategy": "threshold",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "reference": {
+          "expected": "FICTION-UPI-6001",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1461,
+      "selected": "threshold"
+    },
+    {
+      "file": "blurry.png",
+      "strategy": "auto",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "reference": {
+          "expected": "FICTION-UPI-6001",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 2063,
+      "selected": "contrast"
+    },
+    {
+      "file": "low-contrast.webp",
+      "strategy": "original",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": 124550,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-UPI-6001",
+          "actual": "FICTION-UPI-6001",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": null,
+          "state": "missing",
+          "outcome": "missing"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1681,
+      "selected": "original"
+    },
+    {
+      "file": "low-contrast.webp",
+      "strategy": "contrast",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": 124550,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-UPI-6001",
+          "actual": "FICTION-UPI-6001",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": "UPI P2P",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1866,
+      "selected": "contrast"
+    },
+    {
+      "file": "low-contrast.webp",
+      "strategy": "threshold",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": 124550,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-UPI-6001",
+          "actual": "FICTION-UPI-6001",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": "UPI P2P",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1643,
+      "selected": "threshold"
+    },
+    {
+      "file": "low-contrast.webp",
+      "strategy": "auto",
+      "fields": {
+        "amount_paise": {
+          "expected": 124550,
+          "actual": 124550,
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "reference": {
+          "expected": "FICTION-UPI-6001",
+          "actual": "FICTION-UPI-6001",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "method": {
+          "expected": "UPI P2P",
+          "actual": "UPI P2P",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "date": {
+          "expected": "2026-12-18",
+          "actual": "2026-12-18",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "time": {
+          "expected": "14:32:00",
+          "actual": "14:32:00",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 2028,
+      "selected": "contrast"
+    },
+    {
+      "file": "missing-details.png",
+      "strategy": "original",
+      "fields": {
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1328,
+      "selected": "original"
+    },
+    {
+      "file": "missing-details.png",
+      "strategy": "contrast",
+      "fields": {
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1433,
+      "selected": "contrast"
+    },
+    {
+      "file": "missing-details.png",
+      "strategy": "threshold",
+      "fields": {
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1561,
+      "selected": "threshold"
+    },
+    {
+      "file": "missing-details.png",
+      "strategy": "auto",
+      "fields": {
+        "merchant": {
+          "expected": "Mango Meadow Studio",
+          "actual": "Mango Meadow Studio",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "state": "present",
+          "outcome": "correct"
+        },
+        "payment_status": {
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "state": "present",
+          "outcome": "correct"
+        }
+      },
+      "unexpected": [],
+      "duration_ms": 1933,
+      "selected": "original"
+    }
+  ],
+  "note": "Six original synthetic layouts; not a representative real-world accuracy estimate. Missing and ambiguous readings count as missing; false positives reported separately. Failed-image durations are excluded from timing averages."
+}

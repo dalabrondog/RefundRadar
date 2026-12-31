@@ -1,0 +1,126 @@
+// Actual public dataset/API/React. Only the final error-state check injects failure.
+import assert from 'node:assert/strict';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { chromium } from 'playwright';
+const out = resolve('.tools/phase9');
+await mkdir(out, { recursive: true });
+const api = (process.env.REFUNDRADAR_BROWSER_API || 'http://localhost:8000/api/v1');
+const origin = process.env.REFUNDRADAR_BROWSER_ORIGIN || 'http://localhost:5173';
+const get = async path => { const r = await fetch(api + path); assert(r.ok); return r.json(); };
+const baseline = { workspace: await get('/workspace'), sandbox: await get('/sandbox/orders') };
+// Expected values independently checked against the pinned raw sources in Phase 9.
+const audit = {national_count: 40371005013, karnataka_count: 4743862986};
+const metadata = await get('/analytics/metadata');
+const browser = await chromium.launch({ channel: process.env.REFUNDRADAR_BROWSER_CHANNEL || 'chrome', headless: true });
+const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+const page = await context.newPage();
+page.setDefaultTimeout(15000);
+const report = { realProcessedData: true, chartsMocked: false, offlineFaultInjection: true, checks: [], screenshots: [], pageErrors: [], externalBrowserRequests: [], apiOrigins: [] };
+page.on('pageerror', e => report.pageErrors.push(e.message));
+page.on('request', r => { const url = new URL(r.url()); if (url.protocol.startsWith('http') && !['localhost', '127.0.0.1'].includes(url.hostname)) report.externalBrowserRequests.push(url.origin); if (url.pathname.startsWith('/api/v1/')) report.apiOrigins.push(url.origin); });
+async function stable(text) {
+  await page.waitForFunction(text => !document.querySelector('[aria-busy="true"]') && document.querySelector('.analytics-context')?.textContent?.includes(text), text);
+}
+async function capture(name, locator) { const path = resolve(out, name + '.png'); if (locator) await locator.screenshot({ path }); else await page.screenshot({ path }); report.screenshots.push(path); }
+try {
+  await page.goto(origin + '/analytics');
+  await stable('2026-Q3');
+  assert.equal(await page.getByRole('button', { name: 'New Transaction', exact: true }).count(), 0);
+  assert.equal(await page.getByRole('combobox', { name: 'Quarter', exact: true }).getByRole('option').count(), 3);
+  assert.equal(await page.locator('.analytics-metrics dd.amount').first().innerText(), new Intl.NumberFormat('en-IN').format(audit.national_count));
+  const displayValue = (await page.locator('.analytics-metrics dd.amount').nth(1).innerText()).replaceAll(',', '').replace('\u20b9', '');
+  assert.equal(displayValue, '45129388368271.25');
+  await capture('desktop-national');
+  await capture('desktop-trend', page.getByRole('heading', { name: 'Quarterly trend', exact: true }).locator('xpath=ancestor::section'));
+  report.checks.push('Actual 2026-Q3 count and INR value agree with the independent raw-source audit; no unavailable Q4 option');
+  await page.getByRole('combobox', { name: 'Chart metric', exact: true }).selectOption('value_inr');
+  await stable('2026-Q3');
+  await page.waitForFunction(() => document.querySelector('.analytics-section .section-head p')?.textContent?.startsWith('Transaction value'));
+  await page.getByRole('combobox', { name: 'History range', exact: true }).selectOption('all');
+  const trend = page.getByRole('region', { name: 'Quarterly transaction trend', exact: true });
+  assert.equal(await trend.getByRole('button').count(), 35);
+  const quarterPoint = trend.getByRole('button', { name: /^2026-Q2:/ });
+  await quarterPoint.scrollIntoViewIfNeeded(); await quarterPoint.focus();
+  await page.getByRole('tooltip').waitFor();
+  await page.keyboard.press('Escape'); assert.equal(await page.getByRole('tooltip').count(), 0);
+  await quarterPoint.click(); await stable('2026-Q2');
+  assert.equal(await page.getByRole('combobox', { name: 'Quarter', exact: true }).inputValue(), '2');
+  report.checks.push('Metric changes, all 35 historical points, keyboard tooltip/Escape and chart-driven quarter filter');
+  await page.getByRole('combobox', { name: 'Year', exact: true }).selectOption('2018');
+  await page.getByRole('combobox', { name: 'Quarter', exact: true }).selectOption('1');
+  await stable('2018-Q1');
+  assert((await page.locator('.analytics-metrics').innerText()).includes('Not comparable'));
+  await page.getByRole('combobox', { name: 'Year', exact: true }).selectOption('2026');
+  await page.getByRole('combobox', { name: 'Quarter', exact: true }).selectOption('3');
+  await page.getByRole('combobox', { name: 'State or union territory', exact: true }).selectOption('karnataka');
+  await page.getByRole('combobox', { name: 'Chart metric', exact: true }).selectOption('count');
+  await stable('Karnataka');
+  assert.equal(await page.locator('.analytics-metrics dd.amount').first().innerText(), new Intl.NumberFormat('en-IN').format(audit.karnataka_count));
+  await page.getByRole('heading', { name: 'District breakdown', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Sort regions by name', exact: true }).click();
+  const regional = page.getByRole('region', { name: /^Regional analytics table/ });
+  assert((await regional.getByRole('row').nth(1).innerText()).includes('Bagalkote'));
+  await page.getByRole('button', { name: 'Next regions', exact: true }).click();
+  await page.getByText(/page 2 of 3/).waitFor();
+  const downloadWait = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export analytics CSV', exact: true }).click();
+  const download = await downloadWait;
+  const csvPath = resolve(out, 'karnataka-2026-Q3.csv'); await download.saveAs(csvPath);
+  const csv = await readFile(csvPath, 'utf8');
+  assert(csv.includes(metadata.revision) && csv.includes('Community Data License Agreement'));
+  assert(csv.includes('2380754154078.338'));
+  report.checks.push('Karnataka state filter, district table, name sorting, pagination and all-row CSV with exact source value/provenance/license');
+  await page.getByRole('combobox', { name: 'Second state', exact: true }).selectOption('karnataka');
+  await page.getByText('Choose two different states.', { exact: true }).waitFor();
+  await page.getByRole('combobox', { name: 'Second state', exact: true }).selectOption('maharashtra');
+  await page.getByRole('region', { name: 'Selected state comparison', exact: true }).waitFor();
+  const focused = page.getByRole('region', { name: 'Selected state comparison', exact: true }).getByRole('button').first();
+  await focused.focus();
+  await page.getByRole('region', { name: 'Payment category transaction counts', exact: true }).getByRole('button').first().hover();
+  assert.equal(await page.getByRole('tooltip').count(), 1);
+  await page.keyboard.press('Escape');
+  report.checks.push('State comparison controls reject duplicates and display one shared tooltip at a time');
+  for (const width of [375, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.evaluate(() => scrollTo(0, 0));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await capture(`analytics-${width}`);
+    const category = page.getByRole('heading', { name: 'Payment categories', exact: true }).locator('xpath=ancestor::section');
+    await capture(`categories-${width}`, category);
+    const ranking = page.getByRole('heading', { name: 'District breakdown', exact: true }).locator('xpath=ancestor::section');
+    await capture(`districts-${width}`, ranking);
+  }
+  report.checks.push('Rendered 375/768/1024/1440px layouts with contained table/chart scrolling and no document overflow');
+  await page.getByText('Provenance and limitations', { exact: true }).click();
+  const licenseWait = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download data license', exact: true }).click();
+  const license = await licenseWait; await license.saveAs(resolve(out, 'LICENSE.txt'));
+  assert((await readFile(resolve(out, 'LICENSE.txt'), 'utf8')).includes('Community Data License Agreement'));
+  // Deliberate local error injection, never a fallback dataset.
+  await context.route('**/api/v1/analytics/**', route => route.abort('failed'));
+  await page.reload(); await page.getByRole('alert').first().waitFor();
+  assert.equal(await page.getByRole('heading', { name: 'Quarterly trend', exact: true }).count(), 0);
+  await capture('analytics-offline');
+  await context.unroute('**/api/v1/analytics/**');
+  await page.getByRole('button', { name: 'Try again', exact: true }).click();
+  await stable('2026-Q3');
+  report.checks.push('Real license download; injected unavailable API shows explicit error/no fake values and recovers on retry');
+  await context.route('**/api/v1/workspace', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: { code: 'database_unavailable', message: 'Injected workspace-only outage', details: [] } }) }));
+  await page.reload(); await stable('2026-Q3');
+  await capture('analytics-workspace-unavailable');
+  assert.equal(await page.getByRole('heading', { name: 'Quarterly trend', exact: true }).count(), 1);
+  await context.unroute('**/api/v1/workspace');
+  report.checks.push('Public analytics remains available during an injected synthetic-workspace database outage');
+  assert.deepEqual(await get('/workspace'), baseline.workspace);
+  assert.deepEqual(await get('/sandbox/orders'), baseline.sandbox);
+  assert.deepEqual(report.pageErrors, []);
+  assert.deepEqual(report.externalBrowserRequests, []);
+  assert(report.apiOrigins.length > 0 && report.apiOrigins.every(value => value === new URL(api).origin));
+  report.apiOrigins = [...new Set(report.apiOrigins)];
+  report.checks.push('Selected workspace and sandbox records unchanged; browser uses only the configured verification backend');
+} finally {
+  await writeFile(resolve(out, 'browser-report.json'), JSON.stringify(report, null, 2));
+  await browser.close();
+}
+console.log(JSON.stringify(report, null, 2));

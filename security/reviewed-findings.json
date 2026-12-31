@@ -1,0 +1,19 @@
+{
+  "reviewed_on": "2026-12-27",
+  "review_expires": "2027-01-26",
+  "npm_root": {
+    "advisories": ["GHSA-3g3m-2fjr-6pw4", "GHSA-g3hv-75wg-m249", "GHSA-c859-jr93-m5j4"],
+    "direct_package": "firebase-tools",
+    "version": "16.0.1",
+    "reason": "Moderate transitive glob/minimatch findings in local development CLI. No compatible change was proposed by npm audit fix --dry-run. Do not force the suggested downgrade to Firebase CLI 13.11.2 or override incompatible major APIs. Review again by expiry."
+  },
+  "python": [
+    {
+      "id": "CVE-2026-137940",
+      "alias": "GHSA-rr9w-vmjp-9cg9",
+      "package": "pillow",
+      "version": "13.0.0",
+      "reason": "No patched release listed. Affected ImageMath integer division/modulo is not used; TIFF is rejected before decoding pixels. OCR runs in a bounded disposable process. Keep the finding visible and re-review, not a zero-risk claim."
+    }
+  ]
+}

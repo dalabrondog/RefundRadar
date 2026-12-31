@@ -1,0 +1,48 @@
+# REVIEW TEMPLATE ONLY. No deployment is authorized. Replace every placeholder.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: refundradar-api
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "2"
+    spec:
+      serviceAccountName: refundradar-api@PROJECT_ID.iam.gserviceaccount.com
+      containerConcurrency: 1
+      timeoutSeconds: 60
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT_ID/REPOSITORY/refundradar:REVIEWED_TAG
+          ports:
+            - containerPort: 8080
+          resources:
+            limits:
+              cpu: "1"
+              memory: 2Gi
+          startupProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 24
+          env:
+            - name: REFUNDRADAR_ENVIRONMENT
+              value: hosted
+            - name: REFUNDRADAR_AUTH_MODE
+              value: firebase
+            - name: REFUNDRADAR_STORAGE_MODE
+              value: cloud
+            - name: REFUNDRADAR_AUTH_PROJECT
+              value: PROJECT_ID
+            - name: REFUNDRADAR_FIRESTORE_PROJECT
+              value: PROJECT_ID
+            - name: REFUNDRADAR_CORS_ORIGINS
+              value: '["https://YOUR_FRONTEND.vercel.app"]'
+            - name: REFUNDRADAR_ALLOWED_HOSTS
+              value: '["YOUR_BACKEND_HOST.a.run.app"]'
+            - name: REFUNDRADAR_TESSERACT_CMD
+              value: tesseract
+# Do not set emulator variables. Use attached identity/ADC, not a key file.
+# Optional Gemini and Razorpay Test credentials belong in approved backend-only
+# secret storage. Their enabled flags default false until privately configured.

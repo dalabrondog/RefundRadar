@@ -1,0 +1,25 @@
+{
+  "name": "refundradar-local-tools",
+  "private": true,
+  "scripts": {
+    "emulators": "node scripts/emulators.mjs start",
+    "emulators:export": "node scripts/emulators.mjs backup",
+    "emulators:restore": "node scripts/emulators.mjs restore",
+    "verify:ocr-browser": "node scripts/verify-ocr-browser.mjs",
+    "verify:assistant-browser": "node scripts/verify-assistant-browser.mjs",
+    "verify:assistant-live": "node scripts/verify-assistant-live.mjs",
+    "verify:sandbox-browser": "node scripts/verify-sandbox-browser.mjs",
+    "verify:sandbox-live": "node scripts/verify-sandbox-live.mjs",
+    "verify:analytics-browser": "node scripts/verify-analytics-browser.mjs",
+    "data:pulse": "backend/.venv/Scripts/python.exe backend/scripts/ingest_pulse.py",
+    "verify:phase10": "node scripts/verify-phase10.mjs",
+    "security:scan": "backend/.venv/Scripts/python.exe scripts/security_scan.py",
+    "emulators:auth": "node scripts/auth-emulator.mjs",
+    "dev:auth": "node scripts/dev-auth.mjs",
+    "verify:auth-browser": "node scripts/verify-auth-browser.mjs"
+  },
+  "devDependencies": {
+    "firebase-tools": "16.0.1",
+    "playwright": "^1.66.1"
+  }
+}

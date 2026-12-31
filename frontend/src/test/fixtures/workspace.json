@@ -1,0 +1,1856 @@
+{
+  "revision": 0,
+  "transactions": [
+    {
+      "id": "demo-1",
+      "reference": "RR-DEMO-102401",
+      "merchant": "IRCTC",
+      "amount_paise": 245000,
+      "debited_paise": 245000,
+      "method": "UPI Merchant",
+      "payment_status": "succeeded",
+      "scenario": "refund_pending",
+      "date": "2026-12-08",
+      "created_at": "2026-12-08T10:00:00Z",
+      "updated_at": "2026-12-08T10:00:00Z",
+      "currency": "INR",
+      "refunds": [
+        {
+          "id": "seed-refund-1",
+          "reference": "RF-DEMO-0001",
+          "transaction_id": "demo-1",
+          "amount_paise": 245000,
+          "status": "pending",
+          "expected_date": "2026-12-18",
+          "created_at": "2026-12-08T10:00:00Z",
+          "updated_at": "2026-12-08T10:00:00Z",
+          "completed_at": null
+        }
+      ],
+      "disputes": [
+        {
+          "id": "seed-dispute-1",
+          "reference": "DSP-DEMO-104",
+          "transaction_id": "demo-1",
+          "reason": "Demo refund has not arrived.",
+          "status": "open",
+          "created_at": "2026-12-08T10:00:00Z",
+          "updated_at": "2026-12-08T10:00:00Z"
+        }
+      ],
+      "events": [
+        {
+          "id": "seed-event-1",
+          "transaction_id": "demo-1",
+          "entity_id": "demo-1",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-08T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "succeeded"
+        },
+        {
+          "id": "seed-event-2",
+          "transaction_id": "demo-1",
+          "entity_id": "seed-refund-1",
+          "entity_type": "refund",
+          "timestamp": "2026-12-08T10:00:00Z",
+          "title": "Refund requested",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "pending"
+        },
+        {
+          "id": "seed-event-3",
+          "transaction_id": "demo-1",
+          "entity_id": "seed-dispute-1",
+          "entity_type": "dispute",
+          "timestamp": "2026-12-08T10:00:00Z",
+          "title": "Dispute opened",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "open"
+        }
+      ],
+      "recovered_paise": 0,
+      "pending_paise": 245000,
+      "refundable_paise": 0,
+      "overdue": true,
+      "requires_attention": true,
+      "display_status": "Pending",
+      "expected_date": "2026-12-18"
+    },
+    {
+      "id": "demo-2",
+      "reference": "RR-DEMO-102402",
+      "merchant": "Myntra",
+      "amount_paise": 329900,
+      "debited_paise": 329900,
+      "method": "Credit card",
+      "payment_status": "succeeded",
+      "scenario": "refund_pending",
+      "date": "2026-12-12",
+      "created_at": "2026-12-12T10:00:00Z",
+      "updated_at": "2026-12-12T10:00:00Z",
+      "currency": "INR",
+      "refunds": [
+        {
+          "id": "seed-refund-2",
+          "reference": "RF-DEMO-0002",
+          "transaction_id": "demo-2",
+          "amount_paise": 329900,
+          "status": "pending",
+          "expected_date": "2026-12-19",
+          "created_at": "2026-12-12T10:00:00Z",
+          "updated_at": "2026-12-12T10:00:00Z",
+          "completed_at": null
+        }
+      ],
+      "disputes": [
+        {
+          "id": "seed-dispute-2",
+          "reference": "DSP-DEMO-105",
+          "transaction_id": "demo-2",
+          "reason": "Demo refund has not arrived.",
+          "status": "open",
+          "created_at": "2026-12-12T10:00:00Z",
+          "updated_at": "2026-12-12T10:00:00Z"
+        }
+      ],
+      "events": [
+        {
+          "id": "seed-event-4",
+          "transaction_id": "demo-2",
+          "entity_id": "demo-2",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-12T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "succeeded"
+        },
+        {
+          "id": "seed-event-5",
+          "transaction_id": "demo-2",
+          "entity_id": "seed-refund-2",
+          "entity_type": "refund",
+          "timestamp": "2026-12-12T10:00:00Z",
+          "title": "Refund requested",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "pending"
+        },
+        {
+          "id": "seed-event-6",
+          "transaction_id": "demo-2",
+          "entity_id": "seed-dispute-2",
+          "entity_type": "dispute",
+          "timestamp": "2026-12-12T10:00:00Z",
+          "title": "Dispute opened",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "open"
+        }
+      ],
+      "recovered_paise": 0,
+      "pending_paise": 329900,
+      "refundable_paise": 0,
+      "overdue": true,
+      "requires_attention": true,
+      "display_status": "Pending",
+      "expected_date": "2026-12-19"
+    },
+    {
+      "id": "demo-3",
+      "reference": "RR-DEMO-102403",
+      "merchant": "Swiggy",
+      "amount_paise": 68400,
+      "debited_paise": 68400,
+      "method": "UPI Merchant",
+      "payment_status": "succeeded",
+      "scenario": "refund_pending",
+      "date": "2026-12-17",
+      "created_at": "2026-12-17T10:00:00Z",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "currency": "INR",
+      "refunds": [
+        {
+          "id": "seed-refund-3",
+          "reference": "RF-DEMO-0003",
+          "transaction_id": "demo-3",
+          "amount_paise": 68400,
+          "status": "pending",
+          "expected_date": "2026-12-21",
+          "created_at": "2026-12-17T10:00:00Z",
+          "updated_at": "2026-12-17T10:00:00Z",
+          "completed_at": null
+        }
+      ],
+      "disputes": [],
+      "events": [
+        {
+          "id": "seed-event-7",
+          "transaction_id": "demo-3",
+          "entity_id": "demo-3",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-17T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "succeeded"
+        },
+        {
+          "id": "seed-event-8",
+          "transaction_id": "demo-3",
+          "entity_id": "seed-refund-3",
+          "entity_type": "refund",
+          "timestamp": "2026-12-17T10:00:00Z",
+          "title": "Refund requested",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "pending"
+        }
+      ],
+      "recovered_paise": 0,
+      "pending_paise": 68400,
+      "refundable_paise": 0,
+      "overdue": false,
+      "requires_attention": false,
+      "display_status": "Pending",
+      "expected_date": "2026-12-21"
+    },
+    {
+      "id": "demo-4",
+      "reference": "RR-DEMO-102404",
+      "merchant": "Amazon India",
+      "amount_paise": 849900,
+      "debited_paise": 849900,
+      "method": "Credit card",
+      "payment_status": "succeeded",
+      "scenario": "refund_pending",
+      "date": "2026-12-15",
+      "created_at": "2026-12-15T10:00:00Z",
+      "updated_at": "2026-12-15T10:00:00Z",
+      "currency": "INR",
+      "refunds": [
+        {
+          "id": "seed-refund-4",
+          "reference": "RF-DEMO-0004",
+          "transaction_id": "demo-4",
+          "amount_paise": 849900,
+          "status": "pending",
+          "expected_date": "2026-12-22",
+          "created_at": "2026-12-15T10:00:00Z",
+          "updated_at": "2026-12-15T10:00:00Z",
+          "completed_at": null
+        }
+      ],
+      "disputes": [
+        {
+          "id": "seed-dispute-4",
+          "reference": "DSP-DEMO-106",
+          "transaction_id": "demo-4",
+          "reason": "Demo refund has not arrived.",
+          "status": "open",
+          "created_at": "2026-12-15T10:00:00Z",
+          "updated_at": "2026-12-15T10:00:00Z"
+        }
+      ],
+      "events": [
+        {
+          "id": "seed-event-9",
+          "transaction_id": "demo-4",
+          "entity_id": "demo-4",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-15T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "succeeded"
+        },
+        {
+          "id": "seed-event-10",
+          "transaction_id": "demo-4",
+          "entity_id": "seed-refund-4",
+          "entity_type": "refund",
+          "timestamp": "2026-12-15T10:00:00Z",
+          "title": "Refund requested",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "pending"
+        },
+        {
+          "id": "seed-event-11",
+          "transaction_id": "demo-4",
+          "entity_id": "seed-dispute-4",
+          "entity_type": "dispute",
+          "timestamp": "2026-12-15T10:00:00Z",
+          "title": "Dispute opened",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "open"
+        }
+      ],
+      "recovered_paise": 0,
+      "pending_paise": 849900,
+      "refundable_paise": 0,
+      "overdue": false,
+      "requires_attention": false,
+      "display_status": "Pending",
+      "expected_date": "2026-12-22"
+    },
+    {
+      "id": "demo-5",
+      "reference": "RR-DEMO-102405",
+      "merchant": "Metro recharge",
+      "amount_paise": 50000,
+      "debited_paise": 50000,
+      "method": "UPI P2P",
+      "payment_status": "failed",
+      "scenario": "failed_with_debit",
+      "date": "2026-12-18",
+      "created_at": "2026-12-18T10:00:00Z",
+      "updated_at": "2026-12-18T10:00:00Z",
+      "currency": "INR",
+      "refunds": [],
+      "disputes": [],
+      "events": [
+        {
+          "id": "seed-event-12",
+          "transaction_id": "demo-5",
+          "entity_id": "demo-5",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-18T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "failed"
+        }
+      ],
+      "recovered_paise": 0,
+      "pending_paise": 0,
+      "refundable_paise": 50000,
+      "overdue": false,
+      "requires_attention": true,
+      "display_status": "Failed",
+      "expected_date": null
+    },
+    {
+      "id": "demo-6",
+      "reference": "RR-DEMO-102406",
+      "merchant": "BookMyShow",
+      "amount_paise": 126000,
+      "debited_paise": 126000,
+      "method": "UPI Merchant",
+      "payment_status": "succeeded",
+      "scenario": "refund_pending",
+      "date": "2026-12-16",
+      "created_at": "2026-12-16T10:00:00Z",
+      "updated_at": "2026-12-16T10:00:00Z",
+      "currency": "INR",
+      "refunds": [
+        {
+          "id": "seed-refund-6",
+          "reference": "RF-DEMO-0006",
+          "transaction_id": "demo-6",
+          "amount_paise": 126000,
+          "status": "pending",
+          "expected_date": "2026-12-23",
+          "created_at": "2026-12-16T10:00:00Z",
+          "updated_at": "2026-12-16T10:00:00Z",
+          "completed_at": null
+        }
+      ],
+      "disputes": [],
+      "events": [
+        {
+          "id": "seed-event-13",
+          "transaction_id": "demo-6",
+          "entity_id": "demo-6",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-16T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "succeeded"
+        },
+        {
+          "id": "seed-event-14",
+          "transaction_id": "demo-6",
+          "entity_id": "seed-refund-6",
+          "entity_type": "refund",
+          "timestamp": "2026-12-16T10:00:00Z",
+          "title": "Refund requested",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "pending"
+        }
+      ],
+      "recovered_paise": 0,
+      "pending_paise": 126000,
+      "refundable_paise": 0,
+      "overdue": false,
+      "requires_attention": false,
+      "display_status": "Pending",
+      "expected_date": "2026-12-23"
+    },
+    {
+      "id": "demo-7",
+      "reference": "RR-DEMO-102407",
+      "merchant": "BigBasket",
+      "amount_paise": 182000,
+      "debited_paise": 182000,
+      "method": "UPI Merchant",
+      "payment_status": "succeeded",
+      "scenario": "refund_completed",
+      "date": "2026-12-03",
+      "created_at": "2026-12-03T10:00:00Z",
+      "updated_at": "2026-12-07T11:00:00Z",
+      "currency": "INR",
+      "refunds": [
+        {
+          "id": "seed-refund-7",
+          "reference": "RF-DEMO-0007",
+          "transaction_id": "demo-7",
+          "amount_paise": 182000,
+          "status": "completed",
+          "expected_date": "2026-12-07",
+          "created_at": "2026-12-03T10:00:00Z",
+          "updated_at": "2026-12-07T11:00:00Z",
+          "completed_at": "2026-12-07T11:00:00Z"
+        }
+      ],
+      "disputes": [],
+      "events": [
+        {
+          "id": "seed-event-15",
+          "transaction_id": "demo-7",
+          "entity_id": "demo-7",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-03T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "succeeded"
+        },
+        {
+          "id": "seed-event-16",
+          "transaction_id": "demo-7",
+          "entity_id": "seed-refund-7",
+          "entity_type": "refund",
+          "timestamp": "2026-12-03T10:00:00Z",
+          "title": "Refund requested",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "pending"
+        },
+        {
+          "id": "seed-event-17",
+          "transaction_id": "demo-7",
+          "entity_id": "seed-refund-7",
+          "entity_type": "refund",
+          "timestamp": "2026-12-03T10:00:00Z",
+          "title": "Refund processing",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": "pending",
+          "to_status": "processing"
+        },
+        {
+          "id": "seed-event-18",
+          "transaction_id": "demo-7",
+          "entity_id": "seed-refund-7",
+          "entity_type": "refund",
+          "timestamp": "2026-12-07T11:00:00Z",
+          "title": "Refund recovered",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": "processing",
+          "to_status": "completed"
+        }
+      ],
+      "recovered_paise": 182000,
+      "pending_paise": 0,
+      "refundable_paise": 0,
+      "overdue": false,
+      "requires_attention": false,
+      "display_status": "Recovered",
+      "expected_date": null
+    },
+    {
+      "id": "demo-8",
+      "reference": "RR-DEMO-102408",
+      "merchant": "Croma",
+      "amount_paise": 699900,
+      "debited_paise": 699900,
+      "method": "Debit card",
+      "payment_status": "succeeded",
+      "scenario": "refund_completed",
+      "date": "2026-12-04",
+      "created_at": "2026-12-04T10:00:00Z",
+      "updated_at": "2026-12-11T11:00:00Z",
+      "currency": "INR",
+      "refunds": [
+        {
+          "id": "seed-refund-8",
+          "reference": "RF-DEMO-0008",
+          "transaction_id": "demo-8",
+          "amount_paise": 699900,
+          "status": "completed",
+          "expected_date": "2026-12-11",
+          "created_at": "2026-12-04T10:00:00Z",
+          "updated_at": "2026-12-11T11:00:00Z",
+          "completed_at": "2026-12-11T11:00:00Z"
+        }
+      ],
+      "disputes": [],
+      "events": [
+        {
+          "id": "seed-event-19",
+          "transaction_id": "demo-8",
+          "entity_id": "demo-8",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-04T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "succeeded"
+        },
+        {
+          "id": "seed-event-20",
+          "transaction_id": "demo-8",
+          "entity_id": "seed-refund-8",
+          "entity_type": "refund",
+          "timestamp": "2026-12-04T10:00:00Z",
+          "title": "Refund requested",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "pending"
+        },
+        {
+          "id": "seed-event-21",
+          "transaction_id": "demo-8",
+          "entity_id": "seed-refund-8",
+          "entity_type": "refund",
+          "timestamp": "2026-12-04T10:00:00Z",
+          "title": "Refund processing",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": "pending",
+          "to_status": "processing"
+        },
+        {
+          "id": "seed-event-22",
+          "transaction_id": "demo-8",
+          "entity_id": "seed-refund-8",
+          "entity_type": "refund",
+          "timestamp": "2026-12-11T11:00:00Z",
+          "title": "Refund recovered",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": "processing",
+          "to_status": "completed"
+        }
+      ],
+      "recovered_paise": 699900,
+      "pending_paise": 0,
+      "refundable_paise": 0,
+      "overdue": false,
+      "requires_attention": false,
+      "display_status": "Recovered",
+      "expected_date": null
+    },
+    {
+      "id": "demo-9",
+      "reference": "RR-DEMO-102409",
+      "merchant": "Airtel",
+      "amount_paise": 79900,
+      "debited_paise": 79900,
+      "method": "UPI Merchant",
+      "payment_status": "succeeded",
+      "scenario": "refund_completed",
+      "date": "2026-12-10",
+      "created_at": "2026-12-10T10:00:00Z",
+      "updated_at": "2026-12-16T11:00:00Z",
+      "currency": "INR",
+      "refunds": [
+        {
+          "id": "seed-refund-9",
+          "reference": "RF-DEMO-0009",
+          "transaction_id": "demo-9",
+          "amount_paise": 79900,
+          "status": "completed",
+          "expected_date": "2026-12-16",
+          "created_at": "2026-12-10T10:00:00Z",
+          "updated_at": "2026-12-16T11:00:00Z",
+          "completed_at": "2026-12-16T11:00:00Z"
+        }
+      ],
+      "disputes": [],
+      "events": [
+        {
+          "id": "seed-event-23",
+          "transaction_id": "demo-9",
+          "entity_id": "demo-9",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-10T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "succeeded"
+        },
+        {
+          "id": "seed-event-24",
+          "transaction_id": "demo-9",
+          "entity_id": "seed-refund-9",
+          "entity_type": "refund",
+          "timestamp": "2026-12-10T10:00:00Z",
+          "title": "Refund requested",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "pending"
+        },
+        {
+          "id": "seed-event-25",
+          "transaction_id": "demo-9",
+          "entity_id": "seed-refund-9",
+          "entity_type": "refund",
+          "timestamp": "2026-12-10T10:00:00Z",
+          "title": "Refund processing",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": "pending",
+          "to_status": "processing"
+        },
+        {
+          "id": "seed-event-26",
+          "transaction_id": "demo-9",
+          "entity_id": "seed-refund-9",
+          "entity_type": "refund",
+          "timestamp": "2026-12-16T11:00:00Z",
+          "title": "Refund recovered",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": "processing",
+          "to_status": "completed"
+        }
+      ],
+      "recovered_paise": 79900,
+      "pending_paise": 0,
+      "refundable_paise": 0,
+      "overdue": false,
+      "requires_attention": false,
+      "display_status": "Recovered",
+      "expected_date": null
+    },
+    {
+      "id": "demo-10",
+      "reference": "RR-DEMO-102410",
+      "merchant": "DMart",
+      "amount_paise": 214000,
+      "debited_paise": 214000,
+      "method": "UPI Merchant",
+      "payment_status": "succeeded",
+      "scenario": "successful_payment",
+      "date": "2026-12-19",
+      "created_at": "2026-12-19T10:00:00Z",
+      "updated_at": "2026-12-19T10:00:00Z",
+      "currency": "INR",
+      "refunds": [],
+      "disputes": [],
+      "events": [
+        {
+          "id": "seed-event-27",
+          "transaction_id": "demo-10",
+          "entity_id": "demo-10",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-19T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "succeeded"
+        }
+      ],
+      "recovered_paise": 0,
+      "pending_paise": 0,
+      "refundable_paise": 214000,
+      "overdue": false,
+      "requires_attention": false,
+      "display_status": "Completed",
+      "expected_date": null
+    },
+    {
+      "id": "demo-11",
+      "reference": "RR-DEMO-102411",
+      "merchant": "Uber",
+      "amount_paise": 34600,
+      "debited_paise": 34600,
+      "method": "Debit card",
+      "payment_status": "succeeded",
+      "scenario": "successful_payment",
+      "date": "2026-12-18",
+      "created_at": "2026-12-18T10:00:00Z",
+      "updated_at": "2026-12-18T10:00:00Z",
+      "currency": "INR",
+      "refunds": [],
+      "disputes": [],
+      "events": [
+        {
+          "id": "seed-event-28",
+          "transaction_id": "demo-11",
+          "entity_id": "demo-11",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-18T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "succeeded"
+        }
+      ],
+      "recovered_paise": 0,
+      "pending_paise": 0,
+      "refundable_paise": 34600,
+      "overdue": false,
+      "requires_attention": false,
+      "display_status": "Completed",
+      "expected_date": null
+    },
+    {
+      "id": "demo-12",
+      "reference": "RR-DEMO-102412",
+      "merchant": "Zomato",
+      "amount_paise": 45900,
+      "debited_paise": 45900,
+      "method": "UPI Merchant",
+      "payment_status": "succeeded",
+      "scenario": "refund_pending",
+      "date": "2026-12-19",
+      "created_at": "2026-12-19T10:00:00Z",
+      "updated_at": "2026-12-19T10:00:00Z",
+      "currency": "INR",
+      "refunds": [
+        {
+          "id": "seed-refund-12",
+          "reference": "RF-DEMO-0012",
+          "transaction_id": "demo-12",
+          "amount_paise": 45900,
+          "status": "pending",
+          "expected_date": "2026-12-24",
+          "created_at": "2026-12-19T10:00:00Z",
+          "updated_at": "2026-12-19T10:00:00Z",
+          "completed_at": null
+        }
+      ],
+      "disputes": [],
+      "events": [
+        {
+          "id": "seed-event-29",
+          "transaction_id": "demo-12",
+          "entity_id": "demo-12",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-19T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "succeeded"
+        },
+        {
+          "id": "seed-event-30",
+          "transaction_id": "demo-12",
+          "entity_id": "seed-refund-12",
+          "entity_type": "refund",
+          "timestamp": "2026-12-19T10:00:00Z",
+          "title": "Refund requested",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "pending"
+        }
+      ],
+      "recovered_paise": 0,
+      "pending_paise": 45900,
+      "refundable_paise": 0,
+      "overdue": false,
+      "requires_attention": false,
+      "display_status": "Pending",
+      "expected_date": "2026-12-24"
+    }
+  ],
+  "refunds": [
+    {
+      "id": "seed-refund-1",
+      "reference": "RF-DEMO-0001",
+      "transaction_id": "demo-1",
+      "amount_paise": 245000,
+      "status": "pending",
+      "expected_date": "2026-12-18",
+      "created_at": "2026-12-08T10:00:00Z",
+      "updated_at": "2026-12-08T10:00:00Z",
+      "completed_at": null
+    },
+    {
+      "id": "seed-refund-2",
+      "reference": "RF-DEMO-0002",
+      "transaction_id": "demo-2",
+      "amount_paise": 329900,
+      "status": "pending",
+      "expected_date": "2026-12-19",
+      "created_at": "2026-12-12T10:00:00Z",
+      "updated_at": "2026-12-12T10:00:00Z",
+      "completed_at": null
+    },
+    {
+      "id": "seed-refund-3",
+      "reference": "RF-DEMO-0003",
+      "transaction_id": "demo-3",
+      "amount_paise": 68400,
+      "status": "pending",
+      "expected_date": "2026-12-21",
+      "created_at": "2026-12-17T10:00:00Z",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "completed_at": null
+    },
+    {
+      "id": "seed-refund-4",
+      "reference": "RF-DEMO-0004",
+      "transaction_id": "demo-4",
+      "amount_paise": 849900,
+      "status": "pending",
+      "expected_date": "2026-12-22",
+      "created_at": "2026-12-15T10:00:00Z",
+      "updated_at": "2026-12-15T10:00:00Z",
+      "completed_at": null
+    },
+    {
+      "id": "seed-refund-6",
+      "reference": "RF-DEMO-0006",
+      "transaction_id": "demo-6",
+      "amount_paise": 126000,
+      "status": "pending",
+      "expected_date": "2026-12-23",
+      "created_at": "2026-12-16T10:00:00Z",
+      "updated_at": "2026-12-16T10:00:00Z",
+      "completed_at": null
+    },
+    {
+      "id": "seed-refund-7",
+      "reference": "RF-DEMO-0007",
+      "transaction_id": "demo-7",
+      "amount_paise": 182000,
+      "status": "completed",
+      "expected_date": "2026-12-07",
+      "created_at": "2026-12-03T10:00:00Z",
+      "updated_at": "2026-12-07T11:00:00Z",
+      "completed_at": "2026-12-07T11:00:00Z"
+    },
+    {
+      "id": "seed-refund-8",
+      "reference": "RF-DEMO-0008",
+      "transaction_id": "demo-8",
+      "amount_paise": 699900,
+      "status": "completed",
+      "expected_date": "2026-12-11",
+      "created_at": "2026-12-04T10:00:00Z",
+      "updated_at": "2026-12-11T11:00:00Z",
+      "completed_at": "2026-12-11T11:00:00Z"
+    },
+    {
+      "id": "seed-refund-9",
+      "reference": "RF-DEMO-0009",
+      "transaction_id": "demo-9",
+      "amount_paise": 79900,
+      "status": "completed",
+      "expected_date": "2026-12-16",
+      "created_at": "2026-12-10T10:00:00Z",
+      "updated_at": "2026-12-16T11:00:00Z",
+      "completed_at": "2026-12-16T11:00:00Z"
+    },
+    {
+      "id": "seed-refund-12",
+      "reference": "RF-DEMO-0012",
+      "transaction_id": "demo-12",
+      "amount_paise": 45900,
+      "status": "pending",
+      "expected_date": "2026-12-24",
+      "created_at": "2026-12-19T10:00:00Z",
+      "updated_at": "2026-12-19T10:00:00Z",
+      "completed_at": null
+    }
+  ],
+  "disputes": [
+    {
+      "id": "seed-dispute-1",
+      "reference": "DSP-DEMO-104",
+      "transaction_id": "demo-1",
+      "reason": "Demo refund has not arrived.",
+      "status": "open",
+      "created_at": "2026-12-08T10:00:00Z",
+      "updated_at": "2026-12-08T10:00:00Z"
+    },
+    {
+      "id": "seed-dispute-2",
+      "reference": "DSP-DEMO-105",
+      "transaction_id": "demo-2",
+      "reason": "Demo refund has not arrived.",
+      "status": "open",
+      "created_at": "2026-12-12T10:00:00Z",
+      "updated_at": "2026-12-12T10:00:00Z"
+    },
+    {
+      "id": "seed-dispute-4",
+      "reference": "DSP-DEMO-106",
+      "transaction_id": "demo-4",
+      "reason": "Demo refund has not arrived.",
+      "status": "open",
+      "created_at": "2026-12-15T10:00:00Z",
+      "updated_at": "2026-12-15T10:00:00Z"
+    }
+  ],
+  "dashboard": {
+    "demo_date": "2026-12-20",
+    "demo_timestamp": "2026-12-20T12:00:00Z",
+    "pending_paise": 1665100,
+    "recovered_paise": 961800,
+    "pending_count": 6,
+    "open_disputes": 3,
+    "overdue_count": 2,
+    "transaction_count": 12,
+    "upcoming_deadlines": [
+      {
+        "id": "demo-3",
+        "reference": "RR-DEMO-102403",
+        "merchant": "Swiggy",
+        "amount_paise": 68400,
+        "debited_paise": 68400,
+        "method": "UPI Merchant",
+        "payment_status": "succeeded",
+        "scenario": "refund_pending",
+        "date": "2026-12-17",
+        "created_at": "2026-12-17T10:00:00Z",
+        "updated_at": "2026-12-17T10:00:00Z",
+        "currency": "INR",
+        "refunds": [
+          {
+            "id": "seed-refund-3",
+            "reference": "RF-DEMO-0003",
+            "transaction_id": "demo-3",
+            "amount_paise": 68400,
+            "status": "pending",
+            "expected_date": "2026-12-21",
+            "created_at": "2026-12-17T10:00:00Z",
+            "updated_at": "2026-12-17T10:00:00Z",
+            "completed_at": null
+          }
+        ],
+        "disputes": [],
+        "events": [
+          {
+            "id": "seed-event-7",
+            "transaction_id": "demo-3",
+            "entity_id": "demo-3",
+            "entity_type": "transaction",
+            "timestamp": "2026-12-17T10:00:00Z",
+            "title": "Transaction recorded",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "succeeded"
+          },
+          {
+            "id": "seed-event-8",
+            "transaction_id": "demo-3",
+            "entity_id": "seed-refund-3",
+            "entity_type": "refund",
+            "timestamp": "2026-12-17T10:00:00Z",
+            "title": "Refund requested",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "pending"
+          }
+        ],
+        "recovered_paise": 0,
+        "pending_paise": 68400,
+        "refundable_paise": 0,
+        "overdue": false,
+        "requires_attention": false,
+        "display_status": "Pending",
+        "expected_date": "2026-12-21"
+      },
+      {
+        "id": "demo-4",
+        "reference": "RR-DEMO-102404",
+        "merchant": "Amazon India",
+        "amount_paise": 849900,
+        "debited_paise": 849900,
+        "method": "Credit card",
+        "payment_status": "succeeded",
+        "scenario": "refund_pending",
+        "date": "2026-12-15",
+        "created_at": "2026-12-15T10:00:00Z",
+        "updated_at": "2026-12-15T10:00:00Z",
+        "currency": "INR",
+        "refunds": [
+          {
+            "id": "seed-refund-4",
+            "reference": "RF-DEMO-0004",
+            "transaction_id": "demo-4",
+            "amount_paise": 849900,
+            "status": "pending",
+            "expected_date": "2026-12-22",
+            "created_at": "2026-12-15T10:00:00Z",
+            "updated_at": "2026-12-15T10:00:00Z",
+            "completed_at": null
+          }
+        ],
+        "disputes": [
+          {
+            "id": "seed-dispute-4",
+            "reference": "DSP-DEMO-106",
+            "transaction_id": "demo-4",
+            "reason": "Demo refund has not arrived.",
+            "status": "open",
+            "created_at": "2026-12-15T10:00:00Z",
+            "updated_at": "2026-12-15T10:00:00Z"
+          }
+        ],
+        "events": [
+          {
+            "id": "seed-event-9",
+            "transaction_id": "demo-4",
+            "entity_id": "demo-4",
+            "entity_type": "transaction",
+            "timestamp": "2026-12-15T10:00:00Z",
+            "title": "Transaction recorded",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "succeeded"
+          },
+          {
+            "id": "seed-event-10",
+            "transaction_id": "demo-4",
+            "entity_id": "seed-refund-4",
+            "entity_type": "refund",
+            "timestamp": "2026-12-15T10:00:00Z",
+            "title": "Refund requested",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "pending"
+          },
+          {
+            "id": "seed-event-11",
+            "transaction_id": "demo-4",
+            "entity_id": "seed-dispute-4",
+            "entity_type": "dispute",
+            "timestamp": "2026-12-15T10:00:00Z",
+            "title": "Dispute opened",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "open"
+          }
+        ],
+        "recovered_paise": 0,
+        "pending_paise": 849900,
+        "refundable_paise": 0,
+        "overdue": false,
+        "requires_attention": false,
+        "display_status": "Pending",
+        "expected_date": "2026-12-22"
+      },
+      {
+        "id": "demo-6",
+        "reference": "RR-DEMO-102406",
+        "merchant": "BookMyShow",
+        "amount_paise": 126000,
+        "debited_paise": 126000,
+        "method": "UPI Merchant",
+        "payment_status": "succeeded",
+        "scenario": "refund_pending",
+        "date": "2026-12-16",
+        "created_at": "2026-12-16T10:00:00Z",
+        "updated_at": "2026-12-16T10:00:00Z",
+        "currency": "INR",
+        "refunds": [
+          {
+            "id": "seed-refund-6",
+            "reference": "RF-DEMO-0006",
+            "transaction_id": "demo-6",
+            "amount_paise": 126000,
+            "status": "pending",
+            "expected_date": "2026-12-23",
+            "created_at": "2026-12-16T10:00:00Z",
+            "updated_at": "2026-12-16T10:00:00Z",
+            "completed_at": null
+          }
+        ],
+        "disputes": [],
+        "events": [
+          {
+            "id": "seed-event-13",
+            "transaction_id": "demo-6",
+            "entity_id": "demo-6",
+            "entity_type": "transaction",
+            "timestamp": "2026-12-16T10:00:00Z",
+            "title": "Transaction recorded",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "succeeded"
+          },
+          {
+            "id": "seed-event-14",
+            "transaction_id": "demo-6",
+            "entity_id": "seed-refund-6",
+            "entity_type": "refund",
+            "timestamp": "2026-12-16T10:00:00Z",
+            "title": "Refund requested",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "pending"
+          }
+        ],
+        "recovered_paise": 0,
+        "pending_paise": 126000,
+        "refundable_paise": 0,
+        "overdue": false,
+        "requires_attention": false,
+        "display_status": "Pending",
+        "expected_date": "2026-12-23"
+      },
+      {
+        "id": "demo-12",
+        "reference": "RR-DEMO-102412",
+        "merchant": "Zomato",
+        "amount_paise": 45900,
+        "debited_paise": 45900,
+        "method": "UPI Merchant",
+        "payment_status": "succeeded",
+        "scenario": "refund_pending",
+        "date": "2026-12-19",
+        "created_at": "2026-12-19T10:00:00Z",
+        "updated_at": "2026-12-19T10:00:00Z",
+        "currency": "INR",
+        "refunds": [
+          {
+            "id": "seed-refund-12",
+            "reference": "RF-DEMO-0012",
+            "transaction_id": "demo-12",
+            "amount_paise": 45900,
+            "status": "pending",
+            "expected_date": "2026-12-24",
+            "created_at": "2026-12-19T10:00:00Z",
+            "updated_at": "2026-12-19T10:00:00Z",
+            "completed_at": null
+          }
+        ],
+        "disputes": [],
+        "events": [
+          {
+            "id": "seed-event-29",
+            "transaction_id": "demo-12",
+            "entity_id": "demo-12",
+            "entity_type": "transaction",
+            "timestamp": "2026-12-19T10:00:00Z",
+            "title": "Transaction recorded",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "succeeded"
+          },
+          {
+            "id": "seed-event-30",
+            "transaction_id": "demo-12",
+            "entity_id": "seed-refund-12",
+            "entity_type": "refund",
+            "timestamp": "2026-12-19T10:00:00Z",
+            "title": "Refund requested",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "pending"
+          }
+        ],
+        "recovered_paise": 0,
+        "pending_paise": 45900,
+        "refundable_paise": 0,
+        "overdue": false,
+        "requires_attention": false,
+        "display_status": "Pending",
+        "expected_date": "2026-12-24"
+      }
+    ],
+    "overdue_cases": [
+      {
+        "id": "demo-1",
+        "reference": "RR-DEMO-102401",
+        "merchant": "IRCTC",
+        "amount_paise": 245000,
+        "debited_paise": 245000,
+        "method": "UPI Merchant",
+        "payment_status": "succeeded",
+        "scenario": "refund_pending",
+        "date": "2026-12-08",
+        "created_at": "2026-12-08T10:00:00Z",
+        "updated_at": "2026-12-08T10:00:00Z",
+        "currency": "INR",
+        "refunds": [
+          {
+            "id": "seed-refund-1",
+            "reference": "RF-DEMO-0001",
+            "transaction_id": "demo-1",
+            "amount_paise": 245000,
+            "status": "pending",
+            "expected_date": "2026-12-18",
+            "created_at": "2026-12-08T10:00:00Z",
+            "updated_at": "2026-12-08T10:00:00Z",
+            "completed_at": null
+          }
+        ],
+        "disputes": [
+          {
+            "id": "seed-dispute-1",
+            "reference": "DSP-DEMO-104",
+            "transaction_id": "demo-1",
+            "reason": "Demo refund has not arrived.",
+            "status": "open",
+            "created_at": "2026-12-08T10:00:00Z",
+            "updated_at": "2026-12-08T10:00:00Z"
+          }
+        ],
+        "events": [
+          {
+            "id": "seed-event-1",
+            "transaction_id": "demo-1",
+            "entity_id": "demo-1",
+            "entity_type": "transaction",
+            "timestamp": "2026-12-08T10:00:00Z",
+            "title": "Transaction recorded",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "succeeded"
+          },
+          {
+            "id": "seed-event-2",
+            "transaction_id": "demo-1",
+            "entity_id": "seed-refund-1",
+            "entity_type": "refund",
+            "timestamp": "2026-12-08T10:00:00Z",
+            "title": "Refund requested",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "pending"
+          },
+          {
+            "id": "seed-event-3",
+            "transaction_id": "demo-1",
+            "entity_id": "seed-dispute-1",
+            "entity_type": "dispute",
+            "timestamp": "2026-12-08T10:00:00Z",
+            "title": "Dispute opened",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "open"
+          }
+        ],
+        "recovered_paise": 0,
+        "pending_paise": 245000,
+        "refundable_paise": 0,
+        "overdue": true,
+        "requires_attention": true,
+        "display_status": "Pending",
+        "expected_date": "2026-12-18"
+      },
+      {
+        "id": "demo-2",
+        "reference": "RR-DEMO-102402",
+        "merchant": "Myntra",
+        "amount_paise": 329900,
+        "debited_paise": 329900,
+        "method": "Credit card",
+        "payment_status": "succeeded",
+        "scenario": "refund_pending",
+        "date": "2026-12-12",
+        "created_at": "2026-12-12T10:00:00Z",
+        "updated_at": "2026-12-12T10:00:00Z",
+        "currency": "INR",
+        "refunds": [
+          {
+            "id": "seed-refund-2",
+            "reference": "RF-DEMO-0002",
+            "transaction_id": "demo-2",
+            "amount_paise": 329900,
+            "status": "pending",
+            "expected_date": "2026-12-19",
+            "created_at": "2026-12-12T10:00:00Z",
+            "updated_at": "2026-12-12T10:00:00Z",
+            "completed_at": null
+          }
+        ],
+        "disputes": [
+          {
+            "id": "seed-dispute-2",
+            "reference": "DSP-DEMO-105",
+            "transaction_id": "demo-2",
+            "reason": "Demo refund has not arrived.",
+            "status": "open",
+            "created_at": "2026-12-12T10:00:00Z",
+            "updated_at": "2026-12-12T10:00:00Z"
+          }
+        ],
+        "events": [
+          {
+            "id": "seed-event-4",
+            "transaction_id": "demo-2",
+            "entity_id": "demo-2",
+            "entity_type": "transaction",
+            "timestamp": "2026-12-12T10:00:00Z",
+            "title": "Transaction recorded",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "succeeded"
+          },
+          {
+            "id": "seed-event-5",
+            "transaction_id": "demo-2",
+            "entity_id": "seed-refund-2",
+            "entity_type": "refund",
+            "timestamp": "2026-12-12T10:00:00Z",
+            "title": "Refund requested",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "pending"
+          },
+          {
+            "id": "seed-event-6",
+            "transaction_id": "demo-2",
+            "entity_id": "seed-dispute-2",
+            "entity_type": "dispute",
+            "timestamp": "2026-12-12T10:00:00Z",
+            "title": "Dispute opened",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "open"
+          }
+        ],
+        "recovered_paise": 0,
+        "pending_paise": 329900,
+        "refundable_paise": 0,
+        "overdue": true,
+        "requires_attention": true,
+        "display_status": "Pending",
+        "expected_date": "2026-12-19"
+      }
+    ],
+    "attention": [
+      {
+        "id": "demo-1",
+        "reference": "RR-DEMO-102401",
+        "merchant": "IRCTC",
+        "amount_paise": 245000,
+        "debited_paise": 245000,
+        "method": "UPI Merchant",
+        "payment_status": "succeeded",
+        "scenario": "refund_pending",
+        "date": "2026-12-08",
+        "created_at": "2026-12-08T10:00:00Z",
+        "updated_at": "2026-12-08T10:00:00Z",
+        "currency": "INR",
+        "refunds": [
+          {
+            "id": "seed-refund-1",
+            "reference": "RF-DEMO-0001",
+            "transaction_id": "demo-1",
+            "amount_paise": 245000,
+            "status": "pending",
+            "expected_date": "2026-12-18",
+            "created_at": "2026-12-08T10:00:00Z",
+            "updated_at": "2026-12-08T10:00:00Z",
+            "completed_at": null
+          }
+        ],
+        "disputes": [
+          {
+            "id": "seed-dispute-1",
+            "reference": "DSP-DEMO-104",
+            "transaction_id": "demo-1",
+            "reason": "Demo refund has not arrived.",
+            "status": "open",
+            "created_at": "2026-12-08T10:00:00Z",
+            "updated_at": "2026-12-08T10:00:00Z"
+          }
+        ],
+        "events": [
+          {
+            "id": "seed-event-1",
+            "transaction_id": "demo-1",
+            "entity_id": "demo-1",
+            "entity_type": "transaction",
+            "timestamp": "2026-12-08T10:00:00Z",
+            "title": "Transaction recorded",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "succeeded"
+          },
+          {
+            "id": "seed-event-2",
+            "transaction_id": "demo-1",
+            "entity_id": "seed-refund-1",
+            "entity_type": "refund",
+            "timestamp": "2026-12-08T10:00:00Z",
+            "title": "Refund requested",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "pending"
+          },
+          {
+            "id": "seed-event-3",
+            "transaction_id": "demo-1",
+            "entity_id": "seed-dispute-1",
+            "entity_type": "dispute",
+            "timestamp": "2026-12-08T10:00:00Z",
+            "title": "Dispute opened",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "open"
+          }
+        ],
+        "recovered_paise": 0,
+        "pending_paise": 245000,
+        "refundable_paise": 0,
+        "overdue": true,
+        "requires_attention": true,
+        "display_status": "Pending",
+        "expected_date": "2026-12-18"
+      },
+      {
+        "id": "demo-2",
+        "reference": "RR-DEMO-102402",
+        "merchant": "Myntra",
+        "amount_paise": 329900,
+        "debited_paise": 329900,
+        "method": "Credit card",
+        "payment_status": "succeeded",
+        "scenario": "refund_pending",
+        "date": "2026-12-12",
+        "created_at": "2026-12-12T10:00:00Z",
+        "updated_at": "2026-12-12T10:00:00Z",
+        "currency": "INR",
+        "refunds": [
+          {
+            "id": "seed-refund-2",
+            "reference": "RF-DEMO-0002",
+            "transaction_id": "demo-2",
+            "amount_paise": 329900,
+            "status": "pending",
+            "expected_date": "2026-12-19",
+            "created_at": "2026-12-12T10:00:00Z",
+            "updated_at": "2026-12-12T10:00:00Z",
+            "completed_at": null
+          }
+        ],
+        "disputes": [
+          {
+            "id": "seed-dispute-2",
+            "reference": "DSP-DEMO-105",
+            "transaction_id": "demo-2",
+            "reason": "Demo refund has not arrived.",
+            "status": "open",
+            "created_at": "2026-12-12T10:00:00Z",
+            "updated_at": "2026-12-12T10:00:00Z"
+          }
+        ],
+        "events": [
+          {
+            "id": "seed-event-4",
+            "transaction_id": "demo-2",
+            "entity_id": "demo-2",
+            "entity_type": "transaction",
+            "timestamp": "2026-12-12T10:00:00Z",
+            "title": "Transaction recorded",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "succeeded"
+          },
+          {
+            "id": "seed-event-5",
+            "transaction_id": "demo-2",
+            "entity_id": "seed-refund-2",
+            "entity_type": "refund",
+            "timestamp": "2026-12-12T10:00:00Z",
+            "title": "Refund requested",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "pending"
+          },
+          {
+            "id": "seed-event-6",
+            "transaction_id": "demo-2",
+            "entity_id": "seed-dispute-2",
+            "entity_type": "dispute",
+            "timestamp": "2026-12-12T10:00:00Z",
+            "title": "Dispute opened",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "open"
+          }
+        ],
+        "recovered_paise": 0,
+        "pending_paise": 329900,
+        "refundable_paise": 0,
+        "overdue": true,
+        "requires_attention": true,
+        "display_status": "Pending",
+        "expected_date": "2026-12-19"
+      },
+      {
+        "id": "demo-5",
+        "reference": "RR-DEMO-102405",
+        "merchant": "Metro recharge",
+        "amount_paise": 50000,
+        "debited_paise": 50000,
+        "method": "UPI P2P",
+        "payment_status": "failed",
+        "scenario": "failed_with_debit",
+        "date": "2026-12-18",
+        "created_at": "2026-12-18T10:00:00Z",
+        "updated_at": "2026-12-18T10:00:00Z",
+        "currency": "INR",
+        "refunds": [],
+        "disputes": [],
+        "events": [
+          {
+            "id": "seed-event-12",
+            "transaction_id": "demo-5",
+            "entity_id": "demo-5",
+            "entity_type": "transaction",
+            "timestamp": "2026-12-18T10:00:00Z",
+            "title": "Transaction recorded",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "failed"
+          }
+        ],
+        "recovered_paise": 0,
+        "pending_paise": 0,
+        "refundable_paise": 50000,
+        "overdue": false,
+        "requires_attention": true,
+        "display_status": "Failed",
+        "expected_date": null
+      }
+    ],
+    "refund_activity": [
+      {
+        "label": "01-07 Dec",
+        "recovered_paise": 182000
+      },
+      {
+        "label": "08-14 Dec",
+        "recovered_paise": 699900
+      },
+      {
+        "label": "15-20 Dec",
+        "recovered_paise": 79900
+      }
+    ],
+    "recent_transactions": [
+      {
+        "id": "demo-10",
+        "reference": "RR-DEMO-102410",
+        "merchant": "DMart",
+        "amount_paise": 214000,
+        "debited_paise": 214000,
+        "method": "UPI Merchant",
+        "payment_status": "succeeded",
+        "scenario": "successful_payment",
+        "date": "2026-12-19",
+        "created_at": "2026-12-19T10:00:00Z",
+        "updated_at": "2026-12-19T10:00:00Z",
+        "currency": "INR",
+        "refunds": [],
+        "disputes": [],
+        "events": [
+          {
+            "id": "seed-event-27",
+            "transaction_id": "demo-10",
+            "entity_id": "demo-10",
+            "entity_type": "transaction",
+            "timestamp": "2026-12-19T10:00:00Z",
+            "title": "Transaction recorded",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "succeeded"
+          }
+        ],
+        "recovered_paise": 0,
+        "pending_paise": 0,
+        "refundable_paise": 214000,
+        "overdue": false,
+        "requires_attention": false,
+        "display_status": "Completed",
+        "expected_date": null
+      },
+      {
+        "id": "demo-12",
+        "reference": "RR-DEMO-102412",
+        "merchant": "Zomato",
+        "amount_paise": 45900,
+        "debited_paise": 45900,
+        "method": "UPI Merchant",
+        "payment_status": "succeeded",
+        "scenario": "refund_pending",
+        "date": "2026-12-19",
+        "created_at": "2026-12-19T10:00:00Z",
+        "updated_at": "2026-12-19T10:00:00Z",
+        "currency": "INR",
+        "refunds": [
+          {
+            "id": "seed-refund-12",
+            "reference": "RF-DEMO-0012",
+            "transaction_id": "demo-12",
+            "amount_paise": 45900,
+            "status": "pending",
+            "expected_date": "2026-12-24",
+            "created_at": "2026-12-19T10:00:00Z",
+            "updated_at": "2026-12-19T10:00:00Z",
+            "completed_at": null
+          }
+        ],
+        "disputes": [],
+        "events": [
+          {
+            "id": "seed-event-29",
+            "transaction_id": "demo-12",
+            "entity_id": "demo-12",
+            "entity_type": "transaction",
+            "timestamp": "2026-12-19T10:00:00Z",
+            "title": "Transaction recorded",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "succeeded"
+          },
+          {
+            "id": "seed-event-30",
+            "transaction_id": "demo-12",
+            "entity_id": "seed-refund-12",
+            "entity_type": "refund",
+            "timestamp": "2026-12-19T10:00:00Z",
+            "title": "Refund requested",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "pending"
+          }
+        ],
+        "recovered_paise": 0,
+        "pending_paise": 45900,
+        "refundable_paise": 0,
+        "overdue": false,
+        "requires_attention": false,
+        "display_status": "Pending",
+        "expected_date": "2026-12-24"
+      },
+      {
+        "id": "demo-5",
+        "reference": "RR-DEMO-102405",
+        "merchant": "Metro recharge",
+        "amount_paise": 50000,
+        "debited_paise": 50000,
+        "method": "UPI P2P",
+        "payment_status": "failed",
+        "scenario": "failed_with_debit",
+        "date": "2026-12-18",
+        "created_at": "2026-12-18T10:00:00Z",
+        "updated_at": "2026-12-18T10:00:00Z",
+        "currency": "INR",
+        "refunds": [],
+        "disputes": [],
+        "events": [
+          {
+            "id": "seed-event-12",
+            "transaction_id": "demo-5",
+            "entity_id": "demo-5",
+            "entity_type": "transaction",
+            "timestamp": "2026-12-18T10:00:00Z",
+            "title": "Transaction recorded",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "failed"
+          }
+        ],
+        "recovered_paise": 0,
+        "pending_paise": 0,
+        "refundable_paise": 50000,
+        "overdue": false,
+        "requires_attention": true,
+        "display_status": "Failed",
+        "expected_date": null
+      },
+      {
+        "id": "demo-11",
+        "reference": "RR-DEMO-102411",
+        "merchant": "Uber",
+        "amount_paise": 34600,
+        "debited_paise": 34600,
+        "method": "Debit card",
+        "payment_status": "succeeded",
+        "scenario": "successful_payment",
+        "date": "2026-12-18",
+        "created_at": "2026-12-18T10:00:00Z",
+        "updated_at": "2026-12-18T10:00:00Z",
+        "currency": "INR",
+        "refunds": [],
+        "disputes": [],
+        "events": [
+          {
+            "id": "seed-event-28",
+            "transaction_id": "demo-11",
+            "entity_id": "demo-11",
+            "entity_type": "transaction",
+            "timestamp": "2026-12-18T10:00:00Z",
+            "title": "Transaction recorded",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "succeeded"
+          }
+        ],
+        "recovered_paise": 0,
+        "pending_paise": 0,
+        "refundable_paise": 34600,
+        "overdue": false,
+        "requires_attention": false,
+        "display_status": "Completed",
+        "expected_date": null
+      },
+      {
+        "id": "demo-3",
+        "reference": "RR-DEMO-102403",
+        "merchant": "Swiggy",
+        "amount_paise": 68400,
+        "debited_paise": 68400,
+        "method": "UPI Merchant",
+        "payment_status": "succeeded",
+        "scenario": "refund_pending",
+        "date": "2026-12-17",
+        "created_at": "2026-12-17T10:00:00Z",
+        "updated_at": "2026-12-17T10:00:00Z",
+        "currency": "INR",
+        "refunds": [
+          {
+            "id": "seed-refund-3",
+            "reference": "RF-DEMO-0003",
+            "transaction_id": "demo-3",
+            "amount_paise": 68400,
+            "status": "pending",
+            "expected_date": "2026-12-21",
+            "created_at": "2026-12-17T10:00:00Z",
+            "updated_at": "2026-12-17T10:00:00Z",
+            "completed_at": null
+          }
+        ],
+        "disputes": [],
+        "events": [
+          {
+            "id": "seed-event-7",
+            "transaction_id": "demo-3",
+            "entity_id": "demo-3",
+            "entity_type": "transaction",
+            "timestamp": "2026-12-17T10:00:00Z",
+            "title": "Transaction recorded",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "succeeded"
+          },
+          {
+            "id": "seed-event-8",
+            "transaction_id": "demo-3",
+            "entity_id": "seed-refund-3",
+            "entity_type": "refund",
+            "timestamp": "2026-12-17T10:00:00Z",
+            "title": "Refund requested",
+            "description": "Synthetic demo event. No bank or payment provider is contacted.",
+            "from_status": null,
+            "to_status": "pending"
+          }
+        ],
+        "recovered_paise": 0,
+        "pending_paise": 68400,
+        "refundable_paise": 0,
+        "overdue": false,
+        "requires_attention": false,
+        "display_status": "Pending",
+        "expected_date": "2026-12-21"
+      }
+    ],
+    "recent_activity": [
+      {
+        "event": {
+          "id": "seed-event-27",
+          "transaction_id": "demo-10",
+          "entity_id": "demo-10",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-19T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "succeeded"
+        },
+        "transaction_id": "demo-10",
+        "merchant": "DMart",
+        "amount_paise": 214000
+      },
+      {
+        "event": {
+          "id": "seed-event-29",
+          "transaction_id": "demo-12",
+          "entity_id": "demo-12",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-19T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "succeeded"
+        },
+        "transaction_id": "demo-12",
+        "merchant": "Zomato",
+        "amount_paise": 45900
+      },
+      {
+        "event": {
+          "id": "seed-event-30",
+          "transaction_id": "demo-12",
+          "entity_id": "seed-refund-12",
+          "entity_type": "refund",
+          "timestamp": "2026-12-19T10:00:00Z",
+          "title": "Refund requested",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "pending"
+        },
+        "transaction_id": "demo-12",
+        "merchant": "Zomato",
+        "amount_paise": 45900
+      },
+      {
+        "event": {
+          "id": "seed-event-12",
+          "transaction_id": "demo-5",
+          "entity_id": "demo-5",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-18T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "failed"
+        },
+        "transaction_id": "demo-5",
+        "merchant": "Metro recharge",
+        "amount_paise": 50000
+      },
+      {
+        "event": {
+          "id": "seed-event-28",
+          "transaction_id": "demo-11",
+          "entity_id": "demo-11",
+          "entity_type": "transaction",
+          "timestamp": "2026-12-18T10:00:00Z",
+          "title": "Transaction recorded",
+          "description": "Synthetic demo event. No bank or payment provider is contacted.",
+          "from_status": null,
+          "to_status": "succeeded"
+        },
+        "transaction_id": "demo-11",
+        "merchant": "Uber",
+        "amount_paise": 34600
+      }
+    ]
+  }
+}

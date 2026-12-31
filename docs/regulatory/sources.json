@@ -1,0 +1,52 @@
+{
+  "catalog_version": "2026-12-26",
+  "verification_scope": "Official 2019 notification, 24 December 2026 consolidation, and July 2026 Ombudsman FAQ inspected. No other changes to these selected entries were identified in the scoped RBI searches. This is not an exhaustive legal audit.",
+  "sources": [
+    {
+      "id": "rbi-tat-2019",
+      "title": "Failed transaction TAT framework (historical)",
+      "url": "https://rbi.org.in/scripts/NotificationUser.aspx?Id=11693",
+      "reference": "RBI/2019-20/67; DPSS.CO.PD No.629/02.01.014/2019-20",
+      "published_on": "2019-09-20",
+      "effective_from": "2019-10-15",
+      "effective_to": "2026-12-23",
+      "verified_on": "2026-12-26",
+      "locators": [
+        "Annex general instructions 2, 4, 5, 7",
+        "Annex rows 1(a), 2(a-c), 4(a-b)"
+      ],
+      "notes": "Superseded on 24 December 2026 by the consolidated Directions. Historical rules retained for transaction-date selection."
+    },
+    {
+      "id": "rbi-customer-protection-2026",
+      "title": "Digital Payments - Customer Protection Directions, 2026",
+      "url": "https://rbi.org.in/scripts/NotificationUser.aspx?Id=13807&Mode=0",
+      "reference": "RBI/DPSS/2026-27/484; CO.DPSS.POLC.No.S992/02-10-006/2026-27",
+      "published_on": "2026-12-24",
+      "effective_from": "2026-12-24",
+      "effective_to": null,
+      "verified_on": "2026-12-26",
+      "locators": [
+        "Sections 1.1, 3.2, 4.3-4.9",
+        "Table 1 rows 1(a), 2(a-c), 4(a-b)",
+        "Sections 8-8.3 repeal and savings"
+      ],
+      "notes": "Effective on issuance. Repeals the 2019 circular; supported TAT/rate entries retained. Transaction-date versions are a deterministic implementation policy."
+    },
+    {
+      "id": "rbi-ios-2026",
+      "title": "Reserve Bank - Integrated Ombudsman Scheme, 2026: official FAQ",
+      "url": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=153",
+      "reference": "RB-IOS 2026; FAQ 1, 13, 16-18 (Scheme clause 10)",
+      "published_on": "2026-07-01",
+      "effective_from": "2026-07-01",
+      "effective_to": null,
+      "verified_on": "2026-12-26",
+      "locators": [
+        "FAQ 1: effective date and saved earlier proceedings",
+        "FAQ 13, 16-18: coverage, maintainability and timing"
+      ],
+      "notes": "Timing assistance only. Coverage, longer response periods, other proceedings, limitation and maintainability require human review. No automatic filing or award prediction."
+    }
+  ]
+}

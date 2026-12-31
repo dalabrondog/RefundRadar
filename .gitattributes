@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# The manifest checks exact dataset/license bytes, including existing CRLF.
+data/phonepe/** -text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary

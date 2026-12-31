@@ -1,0 +1,62 @@
+name: refundradar-local
+services:
+  firestore:
+    build: {context: ., dockerfile: docker/firestore.Dockerfile}
+    platform: linux/amd64
+    volumes: [firestore-data:/data]
+    ports: ["127.0.0.1:8001:8000", "127.0.0.1:4001:4000"]
+    stop_grace_period: 90s
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/').then(()=>process.exit(0)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
+  backend:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    platform: linux/amd64
+    # Share the emulator's loopback; do not weaken the Python local-only guard.
+    network_mode: service:firestore
+    depends_on:
+      firestore: {condition: service_healthy, restart: true}
+    environment:
+      REFUNDRADAR_ENVIRONMENT: local
+      REFUNDRADAR_STORAGE_MODE: firestore
+      REFUNDRADAR_FIRESTORE_EMULATOR_HOST: 127.0.0.1:8080
+      REFUNDRADAR_FIRESTORE_PROJECT: demo-refundradar
+      REFUNDRADAR_FIRESTORE_WORKSPACE: docker-demo
+      REFUNDRADAR_CORS_ORIGINS: '["http://localhost:5174","http://127.0.0.1:5174"]'
+      REFUNDRADAR_TESSERACT_CMD: tesseract
+      REFUNDRADAR_GEMINI_ENABLED: "false"
+      REFUNDRADAR_RAZORPAY_ENABLED: "false"
+    volumes: [rag-data:/app/backend/.rag]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    security_opt: [no-new-privileges:true]
+  frontend:
+    build: {context: ., dockerfile: frontend/Dockerfile}
+    platform: linux/amd64
+    depends_on:
+      backend: {condition: service_healthy}
+    ports: ["127.0.0.1:5174:8080"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    security_opt: [no-new-privileges:true]
+  model-init:
+    profiles: [models]
+    build: {context: ., dockerfile: backend/Dockerfile}
+    platform: linux/amd64
+    environment:
+      REFUNDRADAR_STORAGE_MODE: memory
+      REFUNDRADAR_TESSERACT_CMD: tesseract
+    volumes: [rag-data:/app/backend/.rag]
+    command: ["python", "scripts/build_rag.py", "--download-model"]
+volumes:
+  firestore-data:
+  rag-data:

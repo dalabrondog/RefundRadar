@@ -1,0 +1,75 @@
+[
+  {
+    "file": "successful-upi.png",
+    "expected": {
+      "amount_paise": 124550,
+      "currency": "INR",
+      "reference": "FICTION-UPI-6001",
+      "method": "UPI P2P",
+      "merchant": "Mango Meadow Studio",
+      "date": "2026-12-18",
+      "time": "14:32:00",
+      "payment_status": "succeeded"
+    }
+  },
+  {
+    "file": "failed-upi.png",
+    "expected": {
+      "amount_paise": 209900,
+      "currency": "INR",
+      "reference": "FICTION-FAIL-6002",
+      "method": "UPI P2P",
+      "merchant": "Mango Meadow Studio",
+      "date": "2026-12-18",
+      "time": "14:32:00",
+      "payment_status": "failed"
+    }
+  },
+  {
+    "file": "card-payment.jpg",
+    "expected": {
+      "amount_paise": 124550,
+      "currency": "INR",
+      "reference": "FICTION-CARD-6003",
+      "method": "Debit card",
+      "merchant": "Paper Kite Books",
+      "date": "2026-12-18",
+      "time": "14:32:00",
+      "payment_status": "succeeded"
+    }
+  },
+  {
+    "file": "blurry.png",
+    "expected": {
+      "amount_paise": 124550,
+      "currency": "INR",
+      "reference": "FICTION-UPI-6001",
+      "method": "UPI P2P",
+      "merchant": "Mango Meadow Studio",
+      "date": "2026-12-18",
+      "time": "14:32:00",
+      "payment_status": "succeeded"
+    }
+  },
+  {
+    "file": "low-contrast.webp",
+    "expected": {
+      "amount_paise": 124550,
+      "currency": "INR",
+      "reference": "FICTION-UPI-6001",
+      "method": "UPI P2P",
+      "merchant": "Mango Meadow Studio",
+      "date": "2026-12-18",
+      "time": "14:32:00",
+      "payment_status": "succeeded"
+    }
+  },
+  {
+    "file": "missing-details.png",
+    "expected": {
+      "merchant": "Mango Meadow Studio",
+      "currency": "INR",
+      "payment_status": "succeeded"
+    }
+  }
+]

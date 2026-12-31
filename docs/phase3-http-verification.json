@@ -1,0 +1,16 @@
+{
+  "mode": "live HTTP; not browser verification",
+  "reference": "RR-LIVE-56cf1b2e",
+  "payment_status": "failed",
+  "amount_paise": 123450,
+  "pending_before": 1665100,
+  "pending_during": 1788550,
+  "recovered_before": 961800,
+  "recovered_after": 1085250,
+  "events": [
+    "failed",
+    "pending",
+    "processing",
+    "completed"
+  ]
+}

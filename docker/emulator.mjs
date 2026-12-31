@@ -1,0 +1,11 @@
+import { spawn } from 'node:child_process';
+import { existsSync, readdirSync } from 'node:fs';
+const folder = '/data/export';
+const manifest = existsSync(folder + '/firebase-export-metadata.json');
+if (!manifest && readdirSync(folder).length) throw new Error('Existing emulator export is incomplete. Inspect the volume; refusing an empty restart.');
+const args = ['node_modules/firebase-tools/lib/bin/firebase.js', '--project', 'demo-refundradar', 'emulators:start', '--only', 'firestore', '--export-on-exit', folder];
+if (manifest) args.push('--import', folder);
+const child = spawn(process.execPath, args, { stdio: 'inherit' });
+let stopping = false;
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { if (!stopping) { stopping = true; child.kill('SIGINT'); } });
+child.on('exit', code => { process.exitCode = code ?? 1; });
