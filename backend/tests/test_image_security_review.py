@@ -48,3 +48,25 @@ def test_secret_values_and_image_environment_never_enter_summary():
 def test_incomplete_scans_fail_closed(report):
     with pytest.raises(ValueError):
         review.summarize(report)
+
+
+upstream_spec = importlib.util.spec_from_file_location(
+    "upstream_review", Path(__file__).resolve().parents[2] / "scripts/review-tesseract-upstream.py"
+)
+upstream = importlib.util.module_from_spec(upstream_spec)
+upstream_spec.loader.exec_module(upstream)
+
+
+@pytest.mark.parametrize("version,expression,expected", [
+    ("5.5.4", "<= 5.5.4", True),
+    ("5.5.7", "<= 5.5.4", False),
+    ("5.5.3", ">= 5.0.0, <= 5.5.4", True),
+    ("5.5.7", ">= 5.0.0, <= 5.5.4", False),
+])
+def test_upstream_affected_version_boundaries(version, expression, expected):
+    assert upstream.affected(version, expression) is expected
+
+
+def test_unknown_upstream_range_cannot_be_treated_as_safe():
+    with pytest.raises(ValueError):
+        upstream.affected("5.5.7", "all versions")

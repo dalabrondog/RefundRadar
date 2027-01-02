@@ -11,6 +11,8 @@ on:
       - .github/workflows/deployment-image-security.yml
       - scripts/review-image-security.py
       - scripts/image-inventory.py
+      - scripts/review-tesseract-upstream.py
+      - security/tesseract-component.json
 permissions:
   contents: read
 concurrency:
@@ -38,6 +40,7 @@ jobs:
         run: |
           mkdir -p .tools/image-security
           python scripts/image-inventory.py refundradar-backend:security .tools/image-security/inventory.json
+          python scripts/review-tesseract-upstream.py .tools/image-security/upstream.json
           /tmp/refundradar-trivy/trivy image --scanners vuln,secret --format json --output .tools/image-security/private-raw.json --timeout 10m refundradar-backend:security
           python scripts/review-image-security.py .tools/image-security/private-raw.json .tools/image-security/summary.json
       - name: Upload sanitized review only
@@ -48,5 +51,6 @@ jobs:
           path: |
             .tools/image-security/summary.json
             .tools/image-security/inventory.json
+            .tools/image-security/upstream.json
           if-no-files-found: warn
           retention-days: 7

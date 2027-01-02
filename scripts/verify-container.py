@@ -87,6 +87,7 @@ def main():
         report["cold_start_seconds"] = round(time.perf_counter() - started, 3)
         checkpoint("cold_health")
         version = docker("exec", name, "tesseract", "--version").splitlines()[0]
+        assert "5.5.7" in version, "Pinned upstream OCR security fixes are required"
         assert "eng" in docker("exec", name, "tesseract", "--list-langs").splitlines()
         assert int(docker("exec", name, "id", "-u")) != 0
         docker("exec", name, "python", "-c", "import importlib.util,onnxruntime,faiss; assert importlib.util.find_spec('torch') is None; assert importlib.util.find_spec('sentence_transformers') is None")

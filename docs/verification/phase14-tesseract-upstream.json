@@ -1,0 +1,241 @@
+{
+  "reviewed_on": "2027-01-02",
+  "version": "5.5.7",
+  "official_source": "https://api.github.com/repos/tesseract-ocr/tesseract/security-advisories",
+  "published_advisories_reviewed": 29,
+  "rows": [
+    {
+      "id": "GHSA-9jw8-h38w-2m69",
+      "cve": null,
+      "affected_range": "<= 5.5.4",
+      "patched_versions": "5.5.5",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-9jw8-h38w-2m69"
+    },
+    {
+      "id": "GHSA-75cw-g97f-pg6w",
+      "cve": null,
+      "affected_range": ">= 5.0.0, <= 5.5.4",
+      "patched_versions": "5.5.5",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-75cw-g97f-pg6w"
+    },
+    {
+      "id": "GHSA-xwwv-9h8h-xx8h",
+      "cve": null,
+      "affected_range": "<= 5.5.4",
+      "patched_versions": "5.5.5",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-xwwv-9h8h-xx8h"
+    },
+    {
+      "id": "GHSA-5vh6-g6xj-pchc",
+      "cve": null,
+      "affected_range": ">= 5.5.3, <= 5.5.4",
+      "patched_versions": "5.5.5",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-5vh6-g6xj-pchc"
+    },
+    {
+      "id": "GHSA-f478-8362-67wj",
+      "cve": null,
+      "affected_range": "<= 5.5.4",
+      "patched_versions": "5.5.5",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-f478-8362-67wj"
+    },
+    {
+      "id": "GHSA-7wf8-58wx-cg2r",
+      "cve": null,
+      "affected_range": "<= 5.5.4",
+      "patched_versions": "5.5.5",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-7wf8-58wx-cg2r"
+    },
+    {
+      "id": "GHSA-2h39-p3c8-3vp6",
+      "cve": null,
+      "affected_range": "<= 5.5.4",
+      "patched_versions": "5.5.5",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-2h39-p3c8-3vp6"
+    },
+    {
+      "id": "GHSA-fhxm-qh9p-wc39",
+      "cve": null,
+      "affected_range": "<= 5.5.4",
+      "patched_versions": "5.5.5",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-fhxm-qh9p-wc39"
+    },
+    {
+      "id": "GHSA-fxpc-5x59-r9px",
+      "cve": null,
+      "affected_range": "<= 5.5.4",
+      "patched_versions": "5.5.5",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-fxpc-5x59-r9px"
+    },
+    {
+      "id": "GHSA-jrf4-mx9r-v94h",
+      "cve": null,
+      "affected_range": ">= 4.0.0, <= 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-jrf4-mx9r-v94h"
+    },
+    {
+      "id": "GHSA-6xhq-wvww-6xfg",
+      "cve": "CVE-2026-119340",
+      "affected_range": "<= 5.5.1",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-6xhq-wvww-6xfg"
+    },
+    {
+      "id": "GHSA-h9g4-frjx-6cj3",
+      "cve": "CVE-2026-119339",
+      "affected_range": "<= 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-h9g4-frjx-6cj3"
+    },
+    {
+      "id": "GHSA-vf7v-2h4f-6f4j",
+      "cve": "CVE-2026-119338",
+      "affected_range": ">= 5.4.0, <= 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-vf7v-2h4f-6f4j"
+    },
+    {
+      "id": "GHSA-9vwv-49m8-jv9m",
+      "cve": null,
+      "affected_range": "<= 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-9vwv-49m8-jv9m"
+    },
+    {
+      "id": "GHSA-357f-833m-3f83",
+      "cve": "CVE-2026-119341",
+      "affected_range": "< 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-357f-833m-3f83"
+    },
+    {
+      "id": "GHSA-5rc4-r384-5c7p",
+      "cve": null,
+      "affected_range": "<= 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-5rc4-r384-5c7p"
+    },
+    {
+      "id": "GHSA-pqc9-gv83-r5mf",
+      "cve": null,
+      "affected_range": "<= 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-pqc9-gv83-r5mf"
+    },
+    {
+      "id": "GHSA-96jm-jc65-f968",
+      "cve": null,
+      "affected_range": "<= 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-96jm-jc65-f968"
+    },
+    {
+      "id": "GHSA-m232-6r7p-cwq7",
+      "cve": null,
+      "affected_range": "<= 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-m232-6r7p-cwq7"
+    },
+    {
+      "id": "GHSA-5j2p-r5vc-q7f3",
+      "cve": "CVE-2026-88047",
+      "affected_range": "< 5.5.4",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-5j2p-r5vc-q7f3"
+    },
+    {
+      "id": "GHSA-f6h7-cqr4-6fx4",
+      "cve": "CVE-2026-88054",
+      "affected_range": "<= 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-f6h7-cqr4-6fx4"
+    },
+    {
+      "id": "GHSA-q44c-23p6-5mw6",
+      "cve": "CVE-2026-88048",
+      "affected_range": "<= 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-q44c-23p6-5mw6"
+    },
+    {
+      "id": "GHSA-jgq8-pprg-vc68",
+      "cve": "CVE-2026-88049",
+      "affected_range": "<= 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-jgq8-pprg-vc68"
+    },
+    {
+      "id": "GHSA-7v9h-3q3m-w68g",
+      "cve": "CVE-2026-88050",
+      "affected_range": "<= 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-7v9h-3q3m-w68g"
+    },
+    {
+      "id": "GHSA-2hm8-q5c7-c373",
+      "cve": "CVE-2026-88052",
+      "affected_range": "<= 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-2hm8-q5c7-c373"
+    },
+    {
+      "id": "GHSA-88qp-4g94-3rf3",
+      "cve": "CVE-2026-88051",
+      "affected_range": "<= 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-88qp-4g94-3rf3"
+    },
+    {
+      "id": "GHSA-rphx-x795-5qjv",
+      "cve": "CVE-2026-88053",
+      "affected_range": "<= 5.5.3",
+      "patched_versions": "5.5.4",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-rphx-x795-5qjv"
+    },
+    {
+      "id": "GHSA-7j76-5rq5-5jg8",
+      "cve": "CVE-2026-73066",
+      "affected_range": "< 5.5.3",
+      "patched_versions": "5.5.3",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-7j76-5rq5-5jg8"
+    },
+    {
+      "id": "GHSA-x3vq-7rr7-5x3h",
+      "cve": "CVE-2026-73067",
+      "affected_range": "< 5.5.3",
+      "patched_versions": "5.5.3",
+      "version_in_affected_range": false,
+      "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-x3vq-7rr7-5x3h"
+    }
+  ],
+  "limits": "Version-range review of published upstream advisories, not proof of absence of unknown vulnerabilities or automatic Trivy coverage."
+}

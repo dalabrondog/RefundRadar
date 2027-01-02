@@ -19,6 +19,8 @@ value = {
     "image_bytes": int(docker("image", "inspect", image, "--format", "{{.Size}}")),
     "runtime": runtime,
     "os_packages": dict(line.split("\t", 1) for line in os_packages.splitlines()),
+    # Source-built native components are not assumed covered by dpkg/Trivy.
+    "source_components": [json.loads(docker("run", "--rm", "--network", "none", "--entrypoint", "cat", image, "/opt/tesseract/source-component.json"))],
 }
 Path(output).write_text(json.dumps(value, indent=2) + "\n")
 print(json.dumps({"image_bytes": value["image_bytes"], "python": runtime["python"], "os_package_count": len(value["os_packages"])}))

@@ -1,0 +1,14 @@
+{
+  "name": "tesseract",
+  "version": "5.5.7",
+  "license": "Apache-2.0",
+  "source_url": "https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.7.tar.gz",
+  "source_sha256": "0894a9a2082a6053a765843bf99802536e3640c8cc859711ae5d4c51bc0b821e",
+  "tag_object": {
+    "sha": "9971bee93a0e790bdd3d3ec9fc1dc5cd3669648a",
+    "type": "tag",
+    "url": "https://api.github.com/repos/tesseract-ocr/tesseract/git/tags/9971bee93a0e790bdd3d3ec9fc1dc5cd3669648a"
+  },
+  "reviewed_on": "2027-01-02",
+  "scanner_coverage": "Source-built native component; dpkg package scans alone do not establish coverage. Review upstream advisories separately."
+}
