@@ -3,7 +3,7 @@ from fastapi import APIRouter, File, Form, UploadFile
 from starlette.concurrency import run_in_threadpool
 from app.models.ocr import OCRResult, OCRStatus, Strategy
 from app.services.errors import DomainError
-from app.services.ocr_pipeline import MAX_BYTES
+from app.services.ocr_limits import MAX_BYTES
 
 
 def create_ocr_router(service):

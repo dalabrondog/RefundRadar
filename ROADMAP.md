@@ -1,5 +1,9 @@
 # Ten-phase roadmap
 
+## Phase 13B — Railway Free compatibility
+
+Local implementation and verification: quantized pinned ONNX embeddings with unchanged scoped retrieval metrics, sequential OCR worker phases, bounded uploads/native thread pools, WebP canvas reduction, shared analytics labels, Railway hosted-mode guards, sealed Firebase server credentials, Railway IaC preparation, container/runtime locks and safe read-only cold-start retry. Final verification passed 362 backend and 73 frontend tests; the authenticated maximum-input workload peaked at 371.7 MiB Windows RSS with unchanged accuracy. The actual Linux Docker/cgroup workflow is prepared locally; image size and Linux peak remain unmeasured pending approval to commit/push `verify/phase13b-container`. No deployment, cloud resources, billing or Git changes were published. Deployment approval remains a separate later gate. See docs/RAILWAY-DEPLOYMENT.md.
+
 ## Phase 12 — hosting readiness and security
 
 Implemented locally: Firebase Auth integration and Auth Emulator flows, protected routes, verified-identity workspace isolation, explicit cloud adapter preparation, admin-only reset/replay, request/processing quotas, Vercel frontend configuration and full-feature Linux container preparation. See docs/HOSTING-READINESS.md for actual checks, measurements and remaining blockers. No cloud resources, billing, migration, deployment, commit or push occurred. Stop after Phase 12; deployment requires separate approval. The original ten-phase roadmap below remains historical.

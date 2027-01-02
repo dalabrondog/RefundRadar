@@ -5,16 +5,20 @@ import shutil
 import signal
 import subprocess
 import sys
-from threading import BoundedSemaphore
+from tempfile import TemporaryDirectory
 from time import perf_counter
 from app.models.ocr import OCRResult
 from app.services.errors import DomainError
+from app.services.processing_budget import PROCESSING_SLOT
 
 
-def worker_environment():
+def worker_environment(folder=None):
     # Image codecs do not need application/provider/cloud credentials.
     allowed = {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "TMPDIR", "LANG", "LC_ALL", "TESSDATA_PREFIX", "LOCALAPPDATA"}
-    return {**{k: v for k, v in os.environ.items() if k.upper() in allowed}, "OMP_THREAD_LIMIT": "1", "OPENBLAS_NUM_THREADS": "1", "PYTHONIOENCODING": "utf-8"}
+    env = {**{k: v for k, v in os.environ.items() if k.upper() in allowed}, "OMP_THREAD_LIMIT": "1", "OPENBLAS_NUM_THREADS": "1", "PYTHONIOENCODING": "utf-8"}
+    if folder:
+        env.update(TEMP=folder, TMP=folder, TMPDIR=folder)
+    return env
 
 
 class OCRService:
@@ -23,7 +27,7 @@ class OCRService:
         self.backend_root = Path(__file__).resolve().parents[2]
         self.executable = shutil.which(command) if command == "tesseract" else str((self.backend_root / command).resolve())
         self.timeout = settings.ocr_timeout_seconds
-        self.slots = BoundedSemaphore(2)
+        self.slots = PROCESSING_SLOT
 
     def status(self):
         if not self.executable or not Path(self.executable).is_file():
@@ -41,19 +45,28 @@ class OCRService:
             raise DomainError("ocr_busy", "OCR is busy. Wait for the current images to finish and retry.", 429)
         start = perf_counter()
         process = None
+        scratch = None
         try:
-            process = subprocess.Popen([sys.executable, "-m", "app.services.ocr_worker", strategy, self.executable or "tesseract"], cwd=self.backend_root,
-                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                env=worker_environment(),
-                creationflags=(subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW) if os.name == "nt" else 0, start_new_session=os.name != "nt")
-            output, _ = process.communicate(data, timeout=self.timeout)
-            try:
-                result = json.loads(output)
-                if not result.get("ok"):
-                    raise DomainError(result["code"], result["message"], result["status"])
-                parsed = OCRResult.model_validate(result["result"])
-            except (ValueError, UnicodeError, TypeError, KeyError, AttributeError):
-                raise DomainError("ocr_processing", "The local OCR worker failed. Try a smaller screenshot.", 503)
+            # Parent owns scratch so timeout/process-tree termination also cleans
+            # up intermediate pixels and Tesseract's own temporary files.
+            scratch = TemporaryDirectory(prefix="refundradar-ocr-")
+            for phase, argument, payload in (("prepare", strategy, data), ("recognize", self.executable or "tesseract", None)):
+                remaining = self.timeout - (perf_counter() - start)
+                if remaining <= 0:
+                    raise DomainError("ocr_timeout", "Image processing timed out. Try a smaller, clearer screenshot.", 504)
+                process = subprocess.Popen([sys.executable, "-m", "app.services.ocr_worker", phase, argument, scratch.name], cwd=self.backend_root,
+                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                    env=worker_environment(scratch.name),
+                    creationflags=(subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW) if os.name == "nt" else 0, start_new_session=os.name != "nt")
+                output, _ = process.communicate(payload, timeout=remaining)
+                try:
+                    result = json.loads(output)
+                    if not result.get("ok"):
+                        raise DomainError(result["code"], result["message"], result["status"])
+                    if phase == "recognize":
+                        parsed = OCRResult.model_validate(result["result"])
+                except (ValueError, UnicodeError, TypeError, KeyError, AttributeError):
+                    raise DomainError("ocr_processing", "The local OCR worker failed. Try a smaller screenshot.", 503)
             return parsed.model_copy(update={"duration_ms": round((perf_counter()-start)*1000)})
         except subprocess.TimeoutExpired as error:
             if os.name == "nt":
@@ -71,4 +84,8 @@ class OCRService:
         except OSError as error:
             raise DomainError("ocr_unavailable", "The local OCR worker could not start.", 503) from error
         finally:
-            self.slots.release()
+            try:
+                if scratch is not None:
+                    scratch.cleanup()
+            finally:
+                self.slots.release()

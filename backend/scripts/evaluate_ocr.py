@@ -1,5 +1,6 @@
 """Measured local OCR evaluation; never supplies fabricated or fallback recognition."""
 import json
+import argparse
 from pathlib import Path
 import sys
 
@@ -9,6 +10,9 @@ from app.services.ocr import OCRService
 from app.services.errors import DomainError
 
 root = Path(__file__).resolve().parents[2] / "data/samples/ocr"
+parser = argparse.ArgumentParser()
+parser.add_argument("--output", type=Path, default=root / "evaluation.json")
+args = parser.parse_args()
 service = OCRService(Settings())
 status = service.status()
 if not status["available"]:
@@ -36,5 +40,5 @@ for strategy in ("original", "contrast", "threshold", "auto"):
     counts = {outcome: outcomes.count(outcome) for outcome in ("correct", "incorrect", "missing")}
     summary[strategy] = {**counts, "labelled_fields": len(outcomes), "accuracy_percent": round(100 * counts["correct"] / len(outcomes), 2), "false_positives": sum(len(row.get("unexpected", [])) for row in rows), "mean_duration_ms": round(sum(row.get("duration_ms", 0) for row in rows if "duration_ms" in row) / max(1, sum("duration_ms" in row for row in rows))), "failed_images": sum("error" in row for row in rows)}
 report = {"engine": status, "summary": summary, "cases": results, "note": "Six original synthetic layouts; not a representative real-world accuracy estimate. Missing and ambiguous readings count as missing; false positives reported separately. Failed-image durations are excluded from timing averages."}
-(root / "evaluation.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
 print(json.dumps(report, indent=2))

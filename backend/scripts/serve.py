@@ -1,4 +1,4 @@
-"""One-worker container entrypoint; Cloud Run supplies PORT."""
+"""One-worker container entrypoint; Cloud Run/Railway supply PORT."""
 import os
 from pathlib import Path
 import sys

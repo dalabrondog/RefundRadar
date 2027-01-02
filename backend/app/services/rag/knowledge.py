@@ -9,7 +9,7 @@ from app.services.errors import DomainError
 MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
 DIMENSIONS = 384
-PIPELINE_VERSION = "rag-v1"
+PIPELINE_VERSION = "rag-v2-onnx-quint8-avx2-mean256"
 
 
 def chunk(text: str, limit=650, overlap=80):

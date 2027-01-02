@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     storage_mode: Literal["memory", "firestore", "cloud"] = "firestore"
     auth_mode: Literal["local", "emulator", "firebase"] = "local"
     auth_project: str = "demo-refundradar"
+    google_service_account_json: SecretStr = SecretStr("")
     auth_emulator_host: str = "127.0.0.1:9099"
     allowed_hosts: list[str] = ["localhost", "127.0.0.1", "[::1]"]
     request_limit_per_minute: int = Field(default=120, ge=1, le=1000)
@@ -52,7 +53,9 @@ class Settings(BaseSettings):
     def local_database_only(self):
         import os
         hosted = self.auth_mode == "firebase"
-        if (os.getenv("K_SERVICE") or os.getenv("VERCEL")) and not hosted:
+        if self.google_service_account_json.get_secret_value() and not hosted:
+            raise ValueError("Server service-account configuration is hosted-only; emulators never use cloud credentials.")
+        if any(os.getenv(k) for k in ("K_SERVICE", "VERCEL", "RAILWAY_ENVIRONMENT_ID", "RAILWAY_PROJECT_ID")) and not hosted:
             raise ValueError("Hosting platforms require explicit Firebase authentication.")
         if hosted:
             if self.storage_mode != "cloud" or self.firestore_emulator_host or any(os.getenv(k) for k in ("FIRESTORE_EMULATOR_HOST", "FIREBASE_AUTH_EMULATOR_HOST")):

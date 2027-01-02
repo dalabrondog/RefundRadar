@@ -1,0 +1,122 @@
+{
+  "verified_on": "2027-01-02",
+  "platform": "Windows x64, CPython 3.14.3",
+  "scope": "Authenticated API and descendants; real loopback Auth/Firestore test emulators; Windows sampled RSS, not Linux cgroup RAM",
+  "sample_count": 788,
+  "sample_interval_ms": 20,
+  "peak_tree_rss_bytes": 389779456,
+  "peak_private_commit_bytes": 329293824,
+  "phase_peak_rss_bytes": {
+    "startup": 223715328,
+    "authenticated_firestore": 257220608,
+    "all_subsystems_warm": 326029312,
+    "six_layout_ocr_evaluation": 225181696,
+    "begin_maximum_rgb": 363986944,
+    "begin_maximum_rgba": 389779456,
+    "begin_maximum_jpeg": 371339264,
+    "begin_maximum_webp": 375984128,
+    "begin_maximum_palette": 370798592,
+    "begin_maximum_wide": 367480832,
+    "begin_maximum_tall": 369332224,
+    "begin_maximum_maximum-bytes": 386207744,
+    "maximum_maximum-bytes": 228958208,
+    "oversized_upload_rejected": 386072576,
+    "concurrent_maximum_ocr": 261849088,
+    "mixed_ocr_rag": 226615296
+  },
+  "backend_tests_passed": 362,
+  "frontend_tests_passed": 73,
+  "typecheck": "passed",
+  "lint": "passed",
+  "production_build": "passed",
+  "full_runner_exit_code": 0,
+  "ocr_benchmark": {
+    "correct": 35,
+    "incorrect": 0,
+    "missing": 8,
+    "labelled": 43
+  },
+  "maximum_input_results": [
+    {
+      "file": "rgb.png",
+      "bytes": 91042,
+      "fields_correct": 8,
+      "duration_ms": 2081
+    },
+    {
+      "file": "rgba.png",
+      "bytes": 102180,
+      "fields_correct": 8,
+      "duration_ms": 2355
+    },
+    {
+      "file": "jpeg.jpg",
+      "bytes": 283618,
+      "fields_correct": 8,
+      "duration_ms": 2163
+    },
+    {
+      "file": "webp.webp",
+      "bytes": 66176,
+      "fields_correct": 8,
+      "duration_ms": 2090
+    },
+    {
+      "file": "palette.png",
+      "bytes": 37947,
+      "fields_correct": 8,
+      "duration_ms": 2245
+    },
+    {
+      "file": "wide.png",
+      "bytes": 89029,
+      "fields_correct": 8,
+      "duration_ms": 2144
+    },
+    {
+      "file": "tall.png",
+      "bytes": 94136,
+      "fields_correct": 8,
+      "duration_ms": 2270
+    },
+    {
+      "file": "maximum-bytes.png",
+      "bytes": 4194304,
+      "fields_correct": 8,
+      "duration_ms": 2001
+    }
+  ],
+  "concurrent_ocr": [
+    {
+      "status": 429,
+      "error": "ocr_busy"
+    },
+    {
+      "status": 200,
+      "error": null
+    }
+  ],
+  "rag": {
+    "answerable_cases": 10,
+    "unanswerable_cases": 5,
+    "hit_at_1": 0.9,
+    "hit_at_4": 1.0,
+    "recall_at_4": 1.0,
+    "mrr_at_4": 0.95,
+    "abstention_accuracy": 1.0,
+    "retrieved_citation_provenance_valid": true
+  },
+  "backend_and_verifier_source_sha256": "e693a1e7cfd1ba48703d755463e319447c98ca9488d10bef934fe7eabff88aee",
+  "source_digest_line_endings": "LF",
+  "linux_container": {
+    "executed": false,
+    "image_bytes": null,
+    "peak_cgroup_memory_bytes": null,
+    "blocker": "Local Docker unavailable; GitHub verification branch publication requires owner approval"
+  },
+  "limitations": [
+    "Finite synthetic fixtures, not all possible screenshots or workspace sizes",
+    "Windows sampled process-tree RSS is not Linux container accounting",
+    "Gemini disabled and Razorpay mocked; no external provider calls"
+  ]
+}

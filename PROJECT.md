@@ -1,5 +1,9 @@
 # Project requirements and scope
 
+## Phase 13B scope
+
+Prepare Railway Free compatibility without deploying, creating resources, enabling billing, changing private configuration/data, removing features or committing/pushing. Preserve the native emulator workflow. Quantized retrieval must meet the existing evaluation before replacing the runtime. Complete workload memory, Linux container verification and free-credit limits remain explicit deployment gates; ordinary-workload results alone do not prove hosted feasibility. See docs/RAILWAY-DEPLOYMENT.md.
+
 ## Phase 12 current scope
 
 Phase 12 adds opt-in Firebase Auth Emulator development, email/password authentication, protected React routes, backend Firebase ID-token verification, private UID-scoped workspaces, explicit cloud Firestore preparation, rate limits and deployment configuration. Native local mode and existing records remain intact. No cloud project, billing, public deployment, migration or Git publication is authorized. See docs/HOSTING-READINESS.md for verification and remaining gates. Earlier phase scopes below are historical.

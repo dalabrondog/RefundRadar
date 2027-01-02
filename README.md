@@ -60,7 +60,7 @@ Exact direct/transitive versions are pinned in the npm lockfiles and `backend/re
 | API | Python 3.14.3, FastAPI, Pydantic/pydantic-settings, Uvicorn; validation, configuration, service composition and ASGI serving |
 | Identity/storage | Firebase Web Auth 13.5.1, firebase-admin 7.8.0, Google Cloud Firestore SDK and Firebase Emulator Suite; identity verification and atomic document persistence |
 | OCR | Tesseract English, pytesseract, OpenCV headless, Pillow, NumPy and python-multipart; bounded local image processing |
-| Retrieval/AI | CPU PyTorch, Sentence Transformers, Transformers, Hugging Face Hub/safetensors, FAISS CPU and google-genai; pinned local retrieval and optional Gemini wording |
+| Retrieval/AI | ONNX Runtime, quantized MiniLM, Tokenizers, Hugging Face Hub, FAISS CPU and google-genai; pinned local retrieval and optional Gemini wording. PyTorch/Sentence Transformers are optional evaluation tools. |
 | Payments/rules/data | Razorpay REST via Requests and Standard Checkout; Python decimal/datetime/hmac; reviewed RBI JSON catalog and PhonePe Pulse offline ETL |
 | Testing | Pytest, FastAPI TestClient/httpx2, Vitest, Testing Library, user-event, jsdom and Playwright |
 | Tooling | Node 24.14.1, npm, Java 25, uv, Git, TypeScript and Oxlint; Firebase CLI is a local dev dependency |
@@ -90,7 +90,7 @@ Explicitly download the pinned public embedding model and build the index once:
 backend/.venv/Scripts/python.exe backend/scripts/build_rag.py --download-model
 ```
 
-Model weights, virtual environments and caches are excluded from Git. Setup downloads require internet access; requests never download models or analytics datasets. Python dependencies take substantially more disk space than the source repository. Linux installations must select CPU PyTorch as shown in the Dockerfile/CI, rather than assuming the Windows installation is portable.
+Model weights, virtual environments and caches are excluded from Git. Setup downloads require internet access; requests never download models or analytics datasets. Phase 13B uses the pinned quantized ONNX model and rebuilds a separately versioned index. Normal setup and the Linux container no longer install PyTorch or Sentence Transformers. Existing Windows virtual environments and reference weights can remain in place. See [Railway readiness](docs/RAILWAY-DEPLOYMENT.md) for measured resource limits and remaining blockers.
 
 ### Run the native demo
 
@@ -168,7 +168,7 @@ The historical runner name is retained; it now includes authentication isolation
 ## Sources and reproducibility
 
 - **PhonePe Pulse:** [official pinned release](https://github.com/PhonePe/pulse/tree/1239e9fa2c930c9a985c8bc9ab7d68da23e0b71c), revision `1239e9fa2c930c9a985c8bc9ab7d68da23e0b71c`, 2018 Q1-2026 Q3. The processed snapshot, manifest, per-source hashes and original [CDLA-Permissive-2.0 license](data/phonepe/LICENSE) are included. `.gitattributes` preserves their exact bytes. To rebuild explicitly from the pinned official source, run `backend/.venv/Scripts/python.exe backend/scripts/ingest_pulse.py --fetch`; the checked-in snapshot works without that source cache.
-- **Embeddings:** [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41), Apache-2.0, revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. The setup command downloads safetensors and required configuration only. No model weight or untrusted pickle index is committed.
+- **Embeddings:** [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41), Apache-2.0, revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. Setup downloads the hash-verified `onnx/model_quint8_avx2.onnx`, tokenizer and configuration. Safetensors remain optional for reference evaluation. No model weight or untrusted pickle index is committed.
 - **Regulations:** reviewed official RBI provisions and source locators are in the [source register](docs/regulatory/README.md). Corpus notes are scoped paraphrases, not a complete archive of RBI documents.
 - **Examples/screenshots:** fictional transactions and generated payment screenshots; no personal financial documents are required.
 

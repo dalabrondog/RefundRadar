@@ -1,10 +1,12 @@
 from starlette.responses import JSONResponse
+from threading import BoundedSemaphore
 
 
 class UploadLimit:
     """Bound mutating request bodies before JSON/multipart parsing or spooling."""
     def __init__(self, app):
         self.app = app
+        self.ocr_upload = BoundedSemaphore(1)
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or scope["method"] not in {"POST", "PUT", "PATCH", "DELETE"}:
@@ -21,6 +23,11 @@ class UploadLimit:
         response = JSONResponse({"error": {"code": "image_size" if is_ocr else "request_size", "message": "Upload exceeds the 4 MiB image limit." if is_ocr else "Request body exceeds the 256 KiB local API limit.", "details": []}}, status_code=413)
         if declared > limit:
             return await response(scope, receive, send)
+        admitted = False
+        if is_ocr:
+            admitted = self.ocr_upload.acquire(blocking=False)
+            if not admitted:
+                return await JSONResponse({"error": {"code": "ocr_busy", "message": "OCR is busy. Wait for the current image to finish and retry.", "details": []}}, status_code=429)(scope, receive, send)
 
         async def bounded_receive():
             nonlocal received, too_large
@@ -36,9 +43,13 @@ class UploadLimit:
                 await send(message)
 
         try:
-            await self.app(scope, bounded_receive, bounded_send)
-        except Exception:
-            if not too_large:
-                raise
-        if too_large:
-            await response(scope, receive, send)
+            try:
+                await self.app(scope, bounded_receive, bounded_send)
+            except Exception:
+                if not too_large:
+                    raise
+            if too_large:
+                await response(scope, receive, send)
+        finally:
+            if admitted:
+                self.ocr_upload.release()

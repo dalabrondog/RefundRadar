@@ -38,6 +38,16 @@ class AnalyticsService:
                 dataset = Dataset.model_validate_json(raw)
                 if dataset.metadata.revision != manifest["revision"] or hashlib.sha256((self.folder / "LICENSE").read_bytes()).hexdigest() != dataset.metadata.license_sha256:
                     raise ValueError("Provenance mismatch")
+                del raw
+                # Keep one validated snapshot. Reuse repeated labels/paths instead
+                # of retaining copies on thousands of aggregate rows. Money/nulls
+                # and the hashed source bytes are never rewritten.
+                shared = {}
+                for row in [*dataset.aggregates, *dataset.categories]:
+                    for field in ("region_id", "name", "source_path", "state_id", "level"):
+                        value = getattr(row, field, None)
+                        if isinstance(value, str):
+                            setattr(row, field, shared.setdefault(value, value))
                 self._dataset = dataset
                 self.processed_sha256 = manifest["processed_sha256"]
                 self.lookup = {(r.year, r.quarter, r.region_id): r for r in dataset.aggregates}

@@ -1,0 +1,51 @@
+name: Linux container resource verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [verify/phase13b-container]
+permissions:
+  contents: read
+concurrency:
+  group: container-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  container:
+    # Standard public-repository runners are free. Do not silently run this
+    # resource job against a private repository's metered compute allowance.
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.14.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: 3.14.3
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Install host test driver and isolated emulators
+        run: |
+          npm ci
+          python -m pip install -c backend/requirements.txt requests Pillow
+          node node_modules/firebase-tools/lib/bin/firebase.js setup:emulators:firestore
+      - name: Build actual production backend image, without publishing
+        run: docker build --pull -f backend/Dockerfile -t refundradar-backend:verification .
+      - name: Test real image at 400 MiB, one CPU, zero swap
+        run: node scripts/verify-container.mjs
+      - name: Upload synthetic measurements and failure evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-container-resource-evidence
+          path: |
+            .tools/container-verification/result.json
+            .tools/container-verification/backend.log
+            .tools/container-verification/workload/workload.json
+          if-no-files-found: warn
+          retention-days: 7
