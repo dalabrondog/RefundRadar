@@ -117,7 +117,12 @@ class UserRepository:
                 raise DomainError("rate_limit", "Processing quota reached. Try again later.", 429)
             tx.set(ref, {"count": count + 1, "window": slot, "window_seconds": window})
         try:
-            reserve(self.client.transaction(max_attempts=3))
+            # The emulator can deadlock concurrent pessimistic transactions on
+            # the shared quota document until both bounded RPCs time out. Queue
+            # this process's tiny reservations, while retaining the Firestore
+            # transaction for cross-process atomicity and fail-closed limits.
+            with self.lock:
+                reserve(self.client.transaction(max_attempts=3))
         except DomainError:
             raise
         except Exception:
