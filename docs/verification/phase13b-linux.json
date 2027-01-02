@@ -1,0 +1,611 @@
+{
+  "passed": true,
+  "image_bytes": 820592147,
+  "peak_container_bytes": 339025920,
+  "memory_limit_bytes": 419430400,
+  "cpu_limit": 1,
+  "cold_start_seconds": 1.249,
+  "restart_ready_seconds": 1.64,
+  "tesseract_version": "tesseract 5.5.0",
+  "rag_evaluation": {
+    "answerable_cases": 10,
+    "unanswerable_cases": 5,
+    "hit_at_1": 0.9,
+    "hit_at_4": 1.0,
+    "recall_at_4": 1.0,
+    "mrr_at_4": 0.95,
+    "abstention_accuracy": 1.0,
+    "retrieved_citation_provenance_valid": true
+  },
+  "ocr_strategies": {
+    "original": {
+      "correct": 34,
+      "incorrect": 0,
+      "missing": 9,
+      "labelled_fields": 43,
+      "accuracy_percent": 79.07,
+      "false_positives": 0,
+      "mean_duration_ms": 1180,
+      "failed_images": 0
+    },
+    "contrast": {
+      "correct": 35,
+      "incorrect": 0,
+      "missing": 8,
+      "labelled_fields": 43,
+      "accuracy_percent": 81.4,
+      "false_positives": 0,
+      "mean_duration_ms": 1260,
+      "failed_images": 0
+    },
+    "threshold": {
+      "correct": 35,
+      "incorrect": 0,
+      "missing": 8,
+      "labelled_fields": 43,
+      "accuracy_percent": 81.4,
+      "false_positives": 0,
+      "mean_duration_ms": 1234,
+      "failed_images": 0
+    },
+    "auto": {
+      "correct": 35,
+      "incorrect": 0,
+      "missing": 8,
+      "labelled_fields": 43,
+      "accuracy_percent": 81.4,
+      "false_positives": 0,
+      "mean_duration_ms": 1467,
+      "failed_images": 0
+    }
+  },
+  "phases": [
+    {
+      "phase": "cold_health",
+      "memory.current": 60583936,
+      "memory.peak": 64471040,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "native_runtime_smoke",
+      "memory.current": 61079552,
+      "memory.peak": 94273536,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "authenticated_firestore",
+      "memory.current": 78630912,
+      "memory.peak": 94273536,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "all_subsystems_warm",
+      "memory.current": 188051456,
+      "memory.peak": 203022336,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "six_layout_ocr_evaluation",
+      "memory.current": 190500864,
+      "memory.peak": 249974784,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "begin_maximum_rgb",
+      "memory.current": 190750720,
+      "memory.peak": 249974784,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "maximum_rgb",
+      "memory.current": 190545920,
+      "memory.peak": 327499776,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "begin_maximum_rgba",
+      "memory.current": 190521344,
+      "memory.peak": 327499776,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "maximum_rgba",
+      "memory.current": 190857216,
+      "memory.peak": 331636736,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "begin_maximum_jpeg",
+      "memory.current": 190857216,
+      "memory.peak": 331636736,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "maximum_jpeg",
+      "memory.current": 191119360,
+      "memory.peak": 331636736,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "begin_maximum_webp",
+      "memory.current": 191524864,
+      "memory.peak": 331636736,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "maximum_webp",
+      "memory.current": 191406080,
+      "memory.peak": 331636736,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "begin_maximum_palette",
+      "memory.current": 191602688,
+      "memory.peak": 331636736,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "maximum_palette",
+      "memory.current": 192081920,
+      "memory.peak": 331636736,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "begin_maximum_wide",
+      "memory.current": 191373312,
+      "memory.peak": 331636736,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "maximum_wide",
+      "memory.current": 191705088,
+      "memory.peak": 331636736,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "begin_maximum_tall",
+      "memory.current": 191639552,
+      "memory.peak": 331636736,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "maximum_tall",
+      "memory.current": 191913984,
+      "memory.peak": 331636736,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "begin_maximum_maximum-bytes",
+      "memory.current": 191778816,
+      "memory.peak": 331636736,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "maximum_maximum-bytes",
+      "memory.current": 193339392,
+      "memory.peak": 337899520,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "oversized_upload_rejected",
+      "memory.current": 193241088,
+      "memory.peak": 337899520,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "concurrent_maximum_ocr",
+      "memory.current": 194252800,
+      "memory.peak": 339025920,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "mixed_ocr_rag",
+      "memory.current": 205832192,
+      "memory.peak": 339025920,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "restart_recovery",
+      "memory.current": 126459904,
+      "memory.peak": 144310272,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "separate_process_rag_evaluation",
+      "memory.current": 126816256,
+      "memory.peak": 225034240,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    },
+    {
+      "phase": "separate_process_ocr_evaluation",
+      "memory.current": 129933312,
+      "memory.peak": 225034240,
+      "memory.max": 419430400,
+      "memory.swap.max": 0,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      }
+    }
+  ],
+  "final_memory": {
+    "memory.current": 130084864,
+    "memory.peak": 225034240,
+    "memory.max": 419430400,
+    "memory.swap.max": 0,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0
+    }
+  },
+  "verified_on": "2027-01-02",
+  "tested_source_commit": "6fd15da75248af574bbedce288418d4e6e3ed038",
+  "workflow_run": "https://github.com/dalabrondog/RefundRadar/actions/runs/53309123411",
+  "scope": "Actual Linux Docker image; 1 CPU, 400 MiB hard limit, no swap; isolated host Auth/Firestore emulators excluded from backend cgroup",
+  "workload_checks": [
+    "real emulator registration/token expiry/Firestore/private ownership",
+    "real ONNX/FAISS retrieval, Tesseract English and pinned analytics",
+    "max-size concurrent OCR is bounded, with explicit 429 recovery",
+    "concurrent OCR/RAG admission and recovery",
+    "cold restart preserves identity/data and reloads local models"
+  ],
+  "maximum_input_results": [
+    {
+      "file": "rgb.png",
+      "bytes": 91885,
+      "fields_correct": 8,
+      "duration_ms": 1879
+    },
+    {
+      "file": "rgba.png",
+      "bytes": 107317,
+      "fields_correct": 8,
+      "duration_ms": 1965
+    },
+    {
+      "file": "jpeg.jpg",
+      "bytes": 283618,
+      "fields_correct": 8,
+      "duration_ms": 1828
+    },
+    {
+      "file": "webp.webp",
+      "bytes": 66176,
+      "fields_correct": 8,
+      "duration_ms": 1875
+    },
+    {
+      "file": "palette.png",
+      "bytes": 39314,
+      "fields_correct": 8,
+      "duration_ms": 1808
+    },
+    {
+      "file": "wide.png",
+      "bytes": 89878,
+      "fields_correct": 8,
+      "duration_ms": 1877
+    },
+    {
+      "file": "tall.png",
+      "bytes": 94939,
+      "fields_correct": 8,
+      "duration_ms": 1861
+    },
+    {
+      "file": "maximum-bytes.png",
+      "bytes": 4194304,
+      "fields_correct": 8,
+      "duration_ms": 1892
+    }
+  ],
+  "concurrent_ocr": [
+    {
+      "status": 429,
+      "error": "ocr_busy"
+    },
+    {
+      "status": 200,
+      "error": null
+    }
+  ],
+  "external_provider_calls": 0,
+  "regular_workflow_run": "https://github.com/dalabrondog/RefundRadar/actions/runs/53309123434",
+  "tests": {
+    "backend_passed": 362,
+    "backend_seconds": 32.54,
+    "frontend_passed": 73,
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build": "passed",
+    "browser_and_emulator_restore": "passed"
+  },
+  "credential_scan": {
+    "files_scanned": 257,
+    "history": "all available Git objects",
+    "findings": []
+  },
+  "dependency_review": {
+    "policy_passed": true,
+    "clean_dependency_claim": false,
+    "existing_python_exception": "Pillow 13.0.0 CVE-2026-137940",
+    "existing_npm_scope": "development Firebase CLI: five reviewed advisory IDs",
+    "review_expires": "2027-01-26"
+  },
+  "limitations": [
+    "Cold health timing starts from an already-built local image, not an image pull or Railway wake",
+    "Health is liveness; embedding sessions initialize lazily",
+    "Finite synthetic fixtures, not all screenshots/workspace sizes",
+    "No actual Railway, Vercel or cloud Firebase deployment or billing activation"
+  ]
+}

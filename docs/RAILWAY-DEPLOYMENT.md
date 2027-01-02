@@ -2,7 +2,50 @@
 
 Assessed and implemented locally on **1 January 2027**. No deployment, cloud resources, billing, commits, pushes, private environment changes or real-money operations occurred. Existing native transactions and sandbox orders remain intact.
 
-**Current decision: deployment remains blocked pending actual Linux container evidence.** The follow-up below reduces maximum-size Windows OCR memory and prepares an actual Docker/cgroup GitHub Actions gate. That gate has not been published or executed: local Docker is unavailable and the owner requires approval before committing/pushing a verification branch. Earlier measurements later in this report are retained as the baseline, not current certification. No feature, accepted format or image limit was removed.
+**Current decision: the actual Linux container resource gate passes; deployment and merging remain unapproved.** The owner approved publishing `verify/phase13b-container` and running GitHub Actions on 2 January 2027. The measured backend fits the tested one-CPU/400 MiB budget with unchanged scoped OCR/RAG accuracy. This establishes container compatibility for these workloads, not a Railway deployment or a production-security certification. Earlier pending statements below are retained as the pre-publication baseline and are superseded by the Linux results in the next section. No feature, accepted format or image limit was removed.
+
+## Approved GitHub/Linux verification — 2 January 2027
+
+Branch: [`verify/phase13b-container`](https://github.com/dalabrondog/RefundRadar/tree/verify/phase13b-container). Initial publication: `8530ba622b7eeeb7487f38a85796c27e1bce7e72`. The first passing container run tested `c401fbc2cc80c0161c563ad263d98779e51d1227`; the final tested code/configuration commit is **`6fd15da75248af574bbedce288418d4e6e3ed038`**. Both final workflows completed successfully: [ordinary verification](https://github.com/dalabrondog/RefundRadar/actions/runs/53309123434), [Linux container resource verification](https://github.com/dalabrondog/RefundRadar/actions/runs/53309123411). This was an actual production Dockerfile build and kernel cgroup-v2 verification, not a Windows estimate. The subsequent documentation-only evidence commit intentionally skips unchanged CI; these run links identify the tested executable source.
+
+The ordinary Linux run passed **362 backend tests in 32.54 seconds and 73 frontend tests**, TypeScript, lint, production build, all existing browser journeys, real Auth Emulator/cross-user checks and actual Firestore export/import/backend restart persistence. The Git/history/build secret scan inspected **257 text files with zero findings**. Dependency review passed its existing expiring exception policy; it still reports the scoped Firebase CLI advisories and Pillow 13.0.0 CVE-2026-137940, not a clean-dependency claim. Both Compose configurations validated. No provider payment/generation or public application deployment occurred.
+
+| Actual Linux container measurement | Result |
+| --- | ---: |
+| Uncompressed image size (`docker image inspect .Size`) | **820,592,147 bytes — 782.58 MiB**, below 4 GB |
+| Peak cgroup memory across workload/restart/evaluation phases | **339,025,920 bytes — 323.32 MiB** |
+| Test hard limit / swap | **400 MiB / zero swap** |
+| Measured memory headroom to test limit | **76.68 MiB** |
+| CPU | **1 CPU** |
+| Memory pressure/OOM events | **Zero `max`, `oom`, `oom_kill` events**; container not OOM-killed |
+| Cold dynamic-PORT health readiness | **1.249 seconds**, PORT 8079 |
+| Restart health readiness | **1.640 seconds** |
+| Linux OCR engine | **Tesseract 5.5.0**, English model available |
+
+Cold readiness starts from an already-built image on the runner; it does **not** include image pull, Railway scheduling/routing or wake-up. Health is liveness; embedding sessions initialize lazily. Genuine inference after cold start and after restart passed. The emulator JVM and host test driver are outside the backend cgroup, matching the proposed external Firebase architecture. All backend children, native allocations and tmpfs pages are inside the limit. The reported peak is the maximum across phases, including pre-restart readings; restarting does not erase earlier peaks from the report.
+
+Functional container checks passed: real Auth Emulator registration and token verification; missing/invalid/expired credential rejection; real Firestore server-SDK read/write, private ownership and cross-user 404s; data surviving backend restart; exact pinned public analytics values; local quantized ONNX/FAISS inference with no Torch/ST installed; six-layout OCR, eight maximum-size/maximum-byte variants and 413 rejection; bounded concurrent OCR (200 + 429), mixed OCR/RAG contention and recovery. All 64 labelled fields in the derived maximum-input fixtures matched. No real provider payment/generation or cloud database was used.
+
+The two successful container runs observed 323.46 and 323.32 MiB peaks. All pressure/OOM counters remained zero in both; the hard cap was never raised and a failed pressure event was never waived. Slight image-byte differences reflect rebuild metadata; any future deployment image must be rebuilt/rechecked rather than assuming this exact measurement applies forever.
+
+Both production evaluation scripts also ran **inside the constrained image**: RAG retained **.90 Hit@1, 1.00 Recall@4, .95 MRR@4 and 1.00 abstention**, with valid source/interval provenance. OCR retained **34/43 original** and **35/43 contrast/threshold/auto**, with zero incorrect fields/false positives on the six synthetic layouts. These remain small portfolio benchmarks, not general accuracy guarantees. Redacted machine-readable evidence: [verification/phase13b-linux.json](verification/phase13b-linux.json). The earlier Windows snapshot deliberately retains null Linux values because those were unknown when that baseline was captured.
+
+### CI failures diagnosed and corrected
+
+1. The anonymous REST readiness probe initially rejected Firestore's expected **403** under deny-all browser rules. It now recognizes this as transport readiness, records the status, and still requires all authenticated server-SDK read/write/isolation checks. No security rule or authentication check was relaxed.
+2. Real parallel requests exposed `quota_unavailable`/503 from contending emulator transactions over the shared quota document. `UserRepository.quota()` now serializes small reservations with its existing process lock while retaining the Firestore transaction for cross-instance atomicity. A real-emulator two-user concurrent reservation regression was added. Limits are unchanged, failures remain closed, and no quota falls back to memory.
+3. The ordinary runner hit a slow Azure Ubuntu mirror (~90 kB/s) while an explicit host `libgomp1` request upgraded an unrelated 89 MB GCC toolchain. The CI host now uses the canonical signed Ubuntu archive, installs only required OCR packages, checks the already-present OpenMP runtime, and separates dependency setup into bounded timed steps. This affects only the ephemeral CI host; the production image, Windows system/PATH and application limits were unchanged. Stopped setup runs are not reported as passed.
+
+Source/staged scans ran before publication and every fix commit without printing secrets. `.env`, emulator exports, model caches and dependencies were not published. `main` remained at `35c3a9221a1cb1cd3c57309b039e019aa2cf7638`; no merge, Railway/Vercel deployment, cloud provisioning or billing activation occurred.
+
+### Remaining deployment gates
+
+- Explicit owner approval to merge and, separately, deploy. No deployment was attempted here.
+- Actual Railway account eligibility, Free network access, resource settings and idle/sleep/wake behaviour. Firestore gRPC traffic can prevent sleep; the $5 allowance can be exhausted even when RAM fits. Current [Free plan](https://docs.railway.com/pricing/free-plan) and [limits](https://docs.railway.com/pricing/plans) were rechecked on 2 January: 0.5 GB RAM, 1 vCPU, 4 GB image, no credit card required. Compute fit is not an uptime/usage guarantee.
+- Owner-approved Firebase Spark/Auth/Firestore/IAM setup, sealed backend credentials, exact CORS/allowed hosts, Vercel public configuration and authorized domains. No existing local data is migrated automatically.
+- Real staging checks for Firebase revocation/IAM, Railway routing/wake latency, network regions, growing workspaces and public abuse. Existing dependency review exceptions remain disclosed and expire on 26 January 2027; no vulnerability-free or production-certification claim is made.
+- A final deployment-image/OS security review and memory/network checks with genuine enabled providers remain necessary; CI intentionally used no provider secrets. Resource success in emulator mode does not measure every hosted credential/provider initialization path.
+- Genuine internet delivery of Razorpay Test webhooks and hosted Checkout, plus optional unbilled Gemini checks, remain separate from mocked CI provider tests. No live credentials, real money, paid fallback or billing may be introduced.
 
 ## Phase 13B follow-up — remaining resource blockers
 
