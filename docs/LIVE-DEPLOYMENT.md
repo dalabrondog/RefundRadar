@@ -51,6 +51,50 @@ No image/package remediation, allowlist expansion or security bypass was perform
 
 Previous Phase 13B measurements remain valid for their tested source/image: **782.58 MiB image, 323.32 MiB peak cgroup RAM, 400 MiB cap, zero swap/pressure/OOM events, 1.249 s cold health readiness**. They are not Railway-hosted measurements. See [the measured report](RAILWAY-DEPLOYMENT.md) and [source evidence](verification/phase13b-linux.json).
 
+## Security remediation on `verify/phase14-image-security`
+
+Local preparation and verification on **2 January 2027**. The branch starts at main `df54622f5ed2fc40f31b9c05388268bb3945bbff`. The owner explicitly approved verification-branch commits, pushes and CI; merging and cloud deployment remain unapproved. Docker is unavailable on this Windows host; Linux rebuild/scan/resource results must come from GitHub Actions, not be inferred from the local checks below. No cloud deployment or billing action is authorized by a verification run.
+
+### Prepared remediation
+
+- `backend/Dockerfile` now uses official **Python 3.14.11 slim-trixie**, digest `sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0`. The official Docker library entry and registry tag were checked; the amd64 child digest is `sha256:8548aabd3961a19911cca28aabb3791b9301a018a99af27e5105b49db1b15b12`. [Python's release page](https://www.python.org/downloads/release/python-31411/) identifies it as a supported 3.14 maintenance release. This changes only container Python; the original Windows 3.14.3 environment is preserved.
+- The build runs `apt-get update` and `apt-get upgrade -y --no-install-recommends` before installing Tesseract English and required native libraries. This is **prepared build logic**, not evidence that a new image has already received those updates. Package versions will be captured from the actual image. Repository updates intentionally refresh the OS security state; identical Dockerfile text alone does not promise bit-for-bit identical future apt output.
+- All normal/runtime/reference locks now use **Pillow 13.1.0**; input requirements enforce `>=13.1.0,<14`. [The upstream advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) now lists 13.1.0 as patched. No other locked package version changed; optional reference Torch remains CPU-only. The Pillow 13.0.0 development exception was removed from `security/reviewed-findings.json`, so accidentally reintroducing it must fail audit policy. The five existing Firebase CLI advisory IDs and expiry are unchanged.
+- The finished image removes pip and the ensurepip bundled installer **after** dependency installation and the explicit public model build. Neither is needed to serve requests; model/package installation during requests remains forbidden. Tesseract, English data, ONNX/FAISS, image codecs, analytics and application functionality remain. Required transitive OCR libraries are not blindly deleted to lower the finding count.
+- The security workflow and container workflow recognize this verification branch. The strict gate still blocks **every** reported vulnerability/secret, including unknown/low severity and unfixed findings. No ignore file, broad exception, `--ignore-unfixed` or severity bypass was added. Resource verification remains independent so a security failure does not prevent collecting memory/accuracy evidence.
+- `scripts/image-inventory.py` captures image ID/size, Python and installed OS/Python package versions using containers with networking disabled. It never dumps environment values. `review-image-security.py` now retains source-package/vendor-status/severity metadata without publishing raw secret matches. Both workflows remain read-only public-repository CI and never push a container image or deploy a service.
+- `backend/tests/test_image_security_review.py` adds **11 cases** for complete evidence, all five severity classes without fixed versions, secret/environment redaction and rejection of incomplete scans. `verify-container.py` additionally checks patched Python/Pillow and absence of pip/ensurepip in the actual finished runtime.
+
+### Complete retained report and individual review preparation
+
+Reviewed the complete retained sanitized list of **869 package/advisory entries** from the original scan, not just the critical examples. The original raw scanner JSON was deliberately not published because it could contain secret matches/image configuration; it is not available as a retained artifact. The sanitized list does retain every vulnerability ID, package, installed/fixed version and scanner severity.
+
+An explicit offline official [Debian tracker JSON snapshot](https://security-tracker.debian.org/tracker/data/json) was downloaded once for version/status comparison (SHA-256 `787cc05b277f777851661cd91423e5c1ff43a7c6494ff17c249f10ce96d61c79`). **476 of 477** baseline unique advisory IDs matched Debian source-package records. Matching an ID does not establish affectedness of a different package/version: notably, Debian's Pillow package is separate from the PyPI Pillow installed here. Upstream/PyPI evidence governs that upgrade.
+
+`scripts/triage-image-findings.py` creates a separate owner-review row for **every remaining package/advisory**, with installed/fixed versions, vendor trixie status/urgency/no-DSA note, official source link, preliminary application-exposure statement and an explicit **UNAPPROVED** decision. It cannot change scan results or approve an exception. The baseline run produced 869 rows in ignored `.tools/phase14/before-owner-review.csv`; a **post-remediation** owner-review register must be generated from the actual new Linux scan. Preliminary dependency/exposure classifications are not per-advisory exploitability proof.
+
+For example, Debian currently still marks `libxml2`/`CVE-2026-6653` open in trixie with a minor-issue/no-DSA note. It is a transitive OCR library; accepted uploads are PNG/JPEG/WebP and Tesseract receives generated PNG, not arbitrary original documents. That narrows input paths but does not justify asserting every libxml2 issue unreachable. Shared native/TLS dependencies and base utilities likewise require advisory-specific review. These are **baseline risks to recheck**, not a claim that the refreshed image has the same findings. No remaining issue is automatically accepted because a vendor labels it minor or has not published a patch.
+
+### Actual local results and pending Linux evidence
+
+| Check | Before | Remediation-branch result |
+| --- | --- | --- |
+| Linux image Trivy vulnerabilities | 869 entries / 477 IDs | **Pending actual rebuild/scan** |
+| Linux image secret findings | 0 | **Pending actual scan** |
+| Locked Python dependency audit | Pillow advisory present | **0 known vulnerabilities**, fresh pip-audit against all pinned normal dependencies |
+| Frontend dependency audit | 0 | **0** |
+| Root tooling audit | Five reviewed advisory IDs | Same five reviewed IDs; policy passes, expiry unchanged |
+| Automated test suite | 362 backend + 73 frontend = 435 | **373 backend + 73 frontend = 446 passed**; all 435 existing cases plus 11 gate cases |
+| Type checking / lint / production build | Passed | **Passed**, executed by the full isolated runner |
+| Native headless browser / auth / persistence | Passed | **Passed** with Pillow 13.1.0; real Auth Emulator registration/login/logout/401 recovery and cross-user isolation, all eight authenticated routes at 375/768/1440px, actual Firestore export/import and backend restart persistence |
+| Linux peak memory / hard cap | 323.32 MiB / 400 MiB | **Pending actual cgroup verification**; old measurement is not substituted |
+| Linux image bytes | 820,592,147 | **Pending actual image measurement** |
+| Container OCR/RAG evaluation and cold startup | Previous scoped baselines passed | **Pending actual rebuilt-container execution** |
+
+The full isolated native runner exited **0**; backend tests took **52.32 seconds**. It used a new `.tools/phase14/test-venv` with the updated locks, preserving `backend/.venv` and private `.env`. It exercised genuine local Tesseract/ONNX/FAISS, mocked payment providers and consented-generation fixtures, with **zero new genuine Gemini/Razorpay calls**. Standalone native evaluation retained **34/43 original, 35/43 contrast/threshold/auto**, zero incorrect fields/false positives/failed images; RAG retained **.90 Hit@1, 1.00 Recall@4, .95 MRR@4, 1.00 abstention** and valid provenance. These small synthetic evaluations are not general accuracy guarantees or Linux-image evidence. Existing transactions/sandbox orders were not imported into a cloud project. Full log and machine-readable local results remain in ignored `.tools/phase14/`; they are not public raw datasets or secret-bearing reports.
+
+Commands executed include `uv pip compile` for all three locks (CPU reference retained), isolated `uv venv`/`uv pip install`, `node scripts/verify-phase10.mjs` with the new interpreter, pinned pip-audit via an isolated uv tool environment, both npm audits, audit-policy validation and targeted security/resource tests. CI definitions are prepared for the three independent jobs: ordinary full verification, actual-image security review, and 400 MiB/one-CPU/zero-swap container workload. Once branch publication is approved, monitor all three, investigate every remaining entry, and record actual before/after results here. **Do not merge or begin cloud setup until the owner reviews those results and approves proceeding.**
+
 ## Cloud setup sequence after the security gate passes
 
 These are future steps, not resources created by this session. Recheck account-specific plan availability before each creation; stop at any payment/upgrade requirement.

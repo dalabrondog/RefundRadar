@@ -211,7 +211,7 @@ packaging==26.4
     #   huggingface-hub
     #   onnxruntime
     #   pytesseract
-pillow==13.0.0
+pillow==13.1.0
     # via
     #   -c backend/requirements.txt
     #   -r backend/requirements-runtime.in

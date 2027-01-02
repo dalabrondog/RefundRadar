@@ -2,7 +2,7 @@ name: Linux container resource verification
 on:
   workflow_dispatch:
   push:
-    branches: [verify/phase13b-container]
+    branches: [verify/phase13b-container, verify/phase14-image-security]
 permissions:
   contents: read
 concurrency:

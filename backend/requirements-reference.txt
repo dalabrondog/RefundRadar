@@ -255,7 +255,7 @@ packaging==26.4
     #   pytesseract
     #   pytest
     #   transformers
-pillow==13.0.0
+pillow==13.1.0
     # via
     #   -c backend/requirements.txt
     #   -r backend/requirements.in

@@ -20,9 +20,12 @@ def summarize(report):
     for result in report["Results"]:
         secrets += len(result.get("Secrets") or [])
         for item in result.get("Vulnerabilities") or []:
-            vulnerabilities.append({key: item.get(key) for key in (
-                "VulnerabilityID", "PkgName", "InstalledVersion", "FixedVersion", "Severity", "PrimaryURL"
-            )})
+            entry = {key: item.get(key) for key in (
+                "VulnerabilityID", "PkgName", "InstalledVersion", "FixedVersion", "Severity", "PrimaryURL",
+                "SrcName", "SrcVersion", "Status", "SeveritySource", "VendorSeverity", "DataSource"
+            )}
+            entry.update(target_class=result.get("Class"), target_type=result.get("Type"))
+            vulnerabilities.append(entry)
     return {
         "passed": not vulnerabilities and secrets == 0,
         "policy": "No reported image vulnerabilities or secrets; no development exceptions applied",

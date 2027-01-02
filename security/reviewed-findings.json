@@ -21,13 +21,14 @@
       }
     ]
   },
-  "python": [
+  "python": [],
+  "fixed_python_advisories": [
     {
       "id": "CVE-2026-137940",
       "alias": "GHSA-rr9w-vmjp-9cg9",
       "package": "pillow",
-      "version": "13.0.0",
-      "reason": "No patched release listed. Affected ImageMath integer division/modulo is not used; TIFF is rejected before decoding pixels. OCR runs in a bounded disposable process. Keep the finding visible and re-review, not a zero-risk claim."
+      "version": "13.1.0",
+      "reason": "Upstream now lists 13.1.0 as patched. All normal/runtime/reference locks require it. The previous exception for 13.0.0 is removed; reintroducing that vulnerable version must fail the audit."
     }
   ]
 }

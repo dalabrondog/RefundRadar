@@ -90,6 +90,7 @@ def main():
         assert "eng" in docker("exec", name, "tesseract", "--list-langs").splitlines()
         assert int(docker("exec", name, "id", "-u")) != 0
         docker("exec", name, "python", "-c", "import importlib.util,onnxruntime,faiss; assert importlib.util.find_spec('torch') is None; assert importlib.util.find_spec('sentence_transformers') is None")
+        docker("exec", name, "python", "-c", "import importlib.util,sys,PIL; assert sys.version_info[:3] == (3,14,11); assert PIL.__version__ == '13.1.0'; assert importlib.util.find_spec('pip') is None; assert importlib.util.find_spec('ensurepip') is None")
         report["tesseract_version"] = version
         checkpoint("native_runtime_smoke")
 

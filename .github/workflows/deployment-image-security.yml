@@ -2,7 +2,7 @@ name: Deployment image security review
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, verify/phase14-image-security]
     paths:
       - backend/**
       - data/phonepe/**
@@ -10,6 +10,7 @@ on:
       - .dockerignore
       - .github/workflows/deployment-image-security.yml
       - scripts/review-image-security.py
+      - scripts/image-inventory.py
 permissions:
   contents: read
 concurrency:
@@ -36,6 +37,7 @@ jobs:
       - name: Scan OS and Python packages plus image secrets
         run: |
           mkdir -p .tools/image-security
+          python scripts/image-inventory.py refundradar-backend:security .tools/image-security/inventory.json
           /tmp/refundradar-trivy/trivy image --scanners vuln,secret --format json --output .tools/image-security/private-raw.json --timeout 10m refundradar-backend:security
           python scripts/review-image-security.py .tools/image-security/private-raw.json .tools/image-security/summary.json
       - name: Upload sanitized review only
@@ -43,6 +45,8 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: deployment-image-security-summary
-          path: .tools/image-security/summary.json
+          path: |
+            .tools/image-security/summary.json
+            .tools/image-security/inventory.json
           if-no-files-found: warn
           retention-days: 7

@@ -1,5 +1,9 @@
 # Dependency review — 31 December 2026
 
+## Phase 14 remediation — 2 January 2027
+
+The verification branch upgrades Pillow from 13.0.0 to **13.1.0**, the patched version in [upstream GHSA-rr9w-vmjp-9cg9](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9). The old Python exception is removed, not widened. The existing CLI findings and review expiry are unchanged. Actual full-image results and remaining owner-review items belong in [LIVE-DEPLOYMENT.md](../docs/LIVE-DEPLOYMENT.md); a dependency-policy pass alone does not authorize hosting. Historical findings below describe the previous version.
+
 The first public Linux CI run passed 336 backend tests, 71 frontend tests and the browser workflows, then correctly stopped at new advisory IDs absent from the earlier review. This is the current follow-up review; historical phase reports retain their original scan results.
 
 ## Fixed
