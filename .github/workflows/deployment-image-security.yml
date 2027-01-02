@@ -1,0 +1,48 @@
+name: Deployment image security review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - backend/**
+      - data/phonepe/**
+      - data/samples/**
+      - .dockerignore
+      - .github/workflows/deployment-image-security.yml
+      - scripts/review-image-security.py
+permissions:
+  contents: read
+concurrency:
+  group: deployment-security-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  image-security:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install checksum-verified scanner on disposable runner
+        run: |
+          curl --fail --location --retry 3 -o /tmp/trivy.tar.gz https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz
+          echo 'c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  /tmp/trivy.tar.gz' | sha256sum --check
+          mkdir /tmp/refundradar-trivy
+          tar -xzf /tmp/trivy.tar.gz -C /tmp/refundradar-trivy trivy
+          /tmp/refundradar-trivy/trivy --version
+      - name: Build production Dockerfile without registry push or credentials
+        run: docker build --pull -f backend/Dockerfile -t refundradar-backend:security .
+      - name: Scan OS and Python packages plus image secrets
+        run: |
+          mkdir -p .tools/image-security
+          /tmp/refundradar-trivy/trivy image --scanners vuln,secret --format json --output .tools/image-security/private-raw.json --timeout 10m refundradar-backend:security
+          python scripts/review-image-security.py .tools/image-security/private-raw.json .tools/image-security/summary.json
+      - name: Upload sanitized review only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deployment-image-security-summary
+          path: .tools/image-security/summary.json
+          if-no-files-found: warn
+          retention-days: 7
