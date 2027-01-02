@@ -4,6 +4,8 @@ A full-stack portfolio application for understanding Indian digital payment fail
 
 **Local prototype. Synthetic transactions. Razorpay Test Mode only. No bank account or real money is connected.** Source: [dalabrondog/RefundRadar](https://github.com/dalabrondog/RefundRadar). The application runs locally; there is no hosted application deployment.
 
+Cloud deployment is paused at the Phase 14 image-security gate. The verified Phase 13B branch has been merged into `main`; no live URL is published until security remediation and hosted verification succeed. See [deployment status and next steps](docs/LIVE-DEPLOYMENT.md).
+
 ![RefundRadar operations overview](docs/screenshots/overview.png)
 
 ## The problem

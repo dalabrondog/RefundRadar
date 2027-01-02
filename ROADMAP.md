@@ -1,5 +1,9 @@
 # Ten-phase roadmap
 
+## Phase 14 — cloud deployment paused at security review
+
+Owner approved merging the verified Phase 13B branch and free-only cloud deployment on 2 January 2027. The branch was merged into main (`3769dd0`). A new actual-image OS/Python/secret review on `d4d34b0` completed and blocked deployment: 869 scanner entries across 477 advisory IDs/86 packages, zero secret findings. Scanner severity is not proof of application exploitability; vendor differences and remaining remediation require review. No security exception was widened, cloud resource created, billing enabled, provider call made or local data migrated. Account setup and hosted verification remain paused under the owner's stop condition. See [LIVE-DEPLOYMENT.md](docs/LIVE-DEPLOYMENT.md) for CI results, evidence, free-plan limits and the future setup sequence.
+
 ## Phase 13B — Railway Free compatibility
 
 Verified on the owner-approved `verify/phase13b-container` branch: 362 backend and 73 frontend tests, browser/Auth/Firestore restore journeys, security review gates and actual Linux container checks passed. The image measured 782.58 MiB; peak cgroup RAM was 323.32 MiB under a one-CPU, 400 MiB, zero-swap limit, with unchanged OCR/RAG accuracy. Sequential OCR phases, bounded uploads/native pools, WebP canvas reduction and serialized atomic quota reservations preserve all features. Cold health readiness was 1.249 seconds; restart 1.640 seconds. Source/CI fixes and measured evidence were pushed only to the verification branch. No merge, application deployment, cloud provisioning or billing activation occurred. Actual Railway/Firebase setup, staging/provider/security review and separate deployment approval remain later gates. See docs/RAILWAY-DEPLOYMENT.md and docs/verification/phase13b-linux.json.

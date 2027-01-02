@@ -1,0 +1,81 @@
+{
+  "assessed_on": "2027-01-02",
+  "tested_commit": "d4d34b09517bfec41437ebfb36fc14e48e61989b",
+  "workflow": "https://github.com/dalabrondog/RefundRadar/actions/runs/53311596948",
+  "artifact_id": 18470877761,
+  "artifact_expires": "2027-01-09",
+  "scanner": "Trivy 0.77.0",
+  "image_id": "sha256:efcf432e492652b68944493644f0280ef815306f8f7a503cd37bdd49fd8676ba",
+  "passed": false,
+  "scan_complete": true,
+  "secret_findings": 0,
+  "vulnerability_entries": 869,
+  "unique_advisory_ids": 477,
+  "affected_package_names": 86,
+  "scanner_severity_counts": {
+    "HIGH": 169,
+    "LOW": 277,
+    "MEDIUM": 388,
+    "UNKNOWN": 28,
+    "CRITICAL": 7
+  },
+  "entries_with_listed_fix": 344,
+  "sanitized_artifact_summary_sha256": "02463dca1cc1ab2bbaa8f2a03ad22d69433f4c1de6bde29ab2c01e0a8b50d76e",
+  "representative_findings": [
+    {
+      "VulnerabilityID": "CVE-2026-31789",
+      "PkgName": "libssl3t64",
+      "InstalledVersion": "3.5.5-1~deb13u1",
+      "FixedVersion": "3.5.5-1~deb13u2",
+      "Severity": "CRITICAL",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-31789"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-6653",
+      "PkgName": "libxml2",
+      "InstalledVersion": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+      "FixedVersion": null,
+      "Severity": "CRITICAL",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6653"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-13221",
+      "PkgName": "perl-base",
+      "InstalledVersion": "5.40.1-6",
+      "FixedVersion": "5.40.1-6+deb13u1",
+      "Severity": "CRITICAL",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-13221"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-42496",
+      "PkgName": "perl-base",
+      "InstalledVersion": "5.40.1-6",
+      "FixedVersion": "5.40.1-6+deb13u1",
+      "Severity": "CRITICAL",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42496"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-8376",
+      "PkgName": "perl-base",
+      "InstalledVersion": "5.40.1-6",
+      "FixedVersion": "5.40.1-6+deb13u1",
+      "Severity": "CRITICAL",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-8376"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-137940",
+      "PkgName": "pillow",
+      "InstalledVersion": "13.0.0",
+      "FixedVersion": null,
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-137940"
+    }
+  ],
+  "limitations": [
+    "Entry count includes repeated advisories across binary packages; it is not a count of independently exploitable application vulnerabilities.",
+    "Severity and fixed-version values are scanner output; vendor assessments and application reachability require review.",
+    "Debian describes CVE-2026-31789 as a 32-bit issue; this tested image is x86-64. Do not imply that finding proves exploitability here.",
+    "No exceptions, package changes or public deployment were made after the security failure.",
+    "No new Railway resource or memory measurements were taken."
+  ]
+}
