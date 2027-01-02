@@ -7,7 +7,13 @@ import os
 import uuid
 from app.models.assistant import Passage
 from app.services.errors import DomainError
+from app.services.processing_budget import PROCESSING_SLOT
 from app.services.rag.knowledge import MODEL, REVISION, DIMENSIONS, corpus, fingerprint, applicable
+
+# Defaults apply before lazy NumPy/FAISS imports, including native Windows entry
+# points. Do not spawn a machine-sized BLAS/OpenMP pool for 22 tiny vectors.
+for _thread_variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_thread_variable, "1")
 
 ROOT = Path(__file__).resolve().parents[3] / ".rag"
 
@@ -22,22 +28,28 @@ class LocalIndex:
         self.version = fingerprint(self.passages)
 
     def ready(self):
-        return (self.root / self.version / "vectors.json").is_file() and (self.root / "model/config.json").is_file()
+        from app.services.rag.encoder import ONNX_FILE
+        return (self.root / self.version / "vectors.json").is_file() and (self.root / "model" / ONNX_FILE).is_file()
 
     def embed(self, texts):
+        if not PROCESSING_SLOT.acquire(blocking=False):
+            raise DomainError("processing_busy", "Local image or knowledge processing is busy. Wait a moment and retry.", 429)
+        try:
+            return self._embed(texts)
+        finally:
+            PROCESSING_SLOT.release()
+
+    def _embed(self, texts):
+        # Caller holds the process-wide native allocation budget, including
+        # first-use imports. No image worker can overlap session initialization.
         import numpy as np
         with self.lock:
-            if self.encoder is None:
-                if not (self.root / "model/config.json").is_file():
-                    raise DomainError("rag_unavailable", "Build the local knowledge index first; no model is downloaded during a request.", 503)
-                os.environ.setdefault("HF_HUB_OFFLINE", "1")
-                os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
-                import torch
-                from sentence_transformers import SentenceTransformer
-                torch.set_num_threads(2)
-                self.encoder = SentenceTransformer(str(self.root / "model"), device="cpu", local_files_only=True, trust_remote_code=False, model_kwargs={"use_safetensors": True})
-            vectors = self.encoder.encode(texts, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False)
-            return np.ascontiguousarray(vectors, dtype="float32")
+            from app.services.rag.encoder import Encoder
+            encoder = Encoder(self.root / "model")
+            try:
+                return np.ascontiguousarray(encoder.encode(texts), dtype="float32")
+            finally:
+                del encoder
 
     def build(self):
         vectors = self.embed([p.text for p in self.passages])
@@ -56,6 +68,7 @@ class LocalIndex:
     def load(self):
         import numpy as np
         import faiss
+        faiss.omp_set_num_threads(1)
         with self.lock:
             if self.index is not None:
                 return
@@ -82,8 +95,13 @@ class LocalIndex:
                 raise DomainError("rag_unavailable", "Local index is missing, stale or corrupt. Rebuild it from reviewed sources.", 503)
 
     def search(self, question, day, top_k=4, min_score=0.28):
-        self.load()
-        vector = self.embed([question])
-        with self.lock:
-            scores, ids = self.index.search(vector, len(self.passages))
-        return [self.passages[int(i)].model_copy(update={"score": round(float(score), 4)}) for score, i in zip(scores[0], ids[0]) if i >= 0 and score >= min_score and applicable(self.passages[int(i)], day)][:top_k]
+        if not PROCESSING_SLOT.acquire(blocking=False):
+            raise DomainError("processing_busy", "Local image or knowledge processing is busy. Wait a moment and retry.", 429)
+        try:
+            self.load()
+            vector = self._embed([question])
+            with self.lock:
+                scores, ids = self.index.search(vector, len(self.passages))
+            return [self.passages[int(i)].model_copy(update={"score": round(float(score), 4)}) for score, i in zip(scores[0], ids[0]) if i >= 0 and score >= min_score and applicable(self.passages[int(i)], day)][:top_k]
+        finally:
+            PROCESSING_SLOT.release()

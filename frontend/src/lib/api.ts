@@ -18,7 +18,8 @@ export class ApiError extends Error {
 async function request(
   path: string,
   options: RequestInit = {},
-  timeout = 5000,
+  timeout = 30000,
+  attempt = 0,
 ): Promise<Response> {
   const { signal, ...rest } = options;
   try {
@@ -34,6 +35,13 @@ async function request(
         ? AbortSignal.any([signal, AbortSignal.timeout(timeout)])
         : AbortSignal.timeout(timeout),
     });
+    // A sleeping host can return one transient gateway error. Retry reads only;
+    // payment/ledger mutations retain their explicit idempotent user retry flow.
+    if ([502, 504].includes(response.status) && (!options.method || options.method === "GET") && attempt === 0) {
+      await response.body?.cancel();
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      return request(path, options, timeout, 1);
+    }
     if (!response.ok) {
       if (response.status === 401) window.dispatchEvent(new Event("refundradar-session-expired"));
       const body = await response.json().catch(() => null);
@@ -56,7 +64,7 @@ async function request(
     if (error instanceof SessionExpiredError) throw new ApiError(error.message, 401, "invalid_credentials");
     if (error instanceof ApiError || signal?.aborted) throw error;
     throw new ApiError(
-      "Connection lost. Start the local backend, then try again. If a save timed out, retry without changing the form.",
+      "The backend is unavailable or waking up. Wait a moment, then retry. If a save timed out, retry without changing the form.",
       0,
       "network_error",
     );

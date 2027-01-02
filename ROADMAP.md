@@ -1,5 +1,9 @@
 # Ten-phase roadmap
 
+## Phase 13B — Railway Free compatibility
+
+Verified on the owner-approved `verify/phase13b-container` branch: 362 backend and 73 frontend tests, browser/Auth/Firestore restore journeys, security review gates and actual Linux container checks passed. The image measured 782.58 MiB; peak cgroup RAM was 323.32 MiB under a one-CPU, 400 MiB, zero-swap limit, with unchanged OCR/RAG accuracy. Sequential OCR phases, bounded uploads/native pools, WebP canvas reduction and serialized atomic quota reservations preserve all features. Cold health readiness was 1.249 seconds; restart 1.640 seconds. Source/CI fixes and measured evidence were pushed only to the verification branch. No merge, application deployment, cloud provisioning or billing activation occurred. Actual Railway/Firebase setup, staging/provider/security review and separate deployment approval remain later gates. See docs/RAILWAY-DEPLOYMENT.md and docs/verification/phase13b-linux.json.
+
 ## Phase 12 — hosting readiness and security
 
 Implemented locally: Firebase Auth integration and Auth Emulator flows, protected routes, verified-identity workspace isolation, explicit cloud adapter preparation, admin-only reset/replay, request/processing quotas, Vercel frontend configuration and full-feature Linux container preparation. See docs/HOSTING-READINESS.md for actual checks, measurements and remaining blockers. No cloud resources, billing, migration, deployment, commit or push occurred. Stop after Phase 12; deployment requires separate approval. The original ten-phase roadmap below remains historical.

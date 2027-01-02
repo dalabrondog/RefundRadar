@@ -1,7 +1,7 @@
 {
   "model": "sentence-transformers/all-MiniLM-L6-v2",
   "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
-  "index_version": "7c1d9122c053e1b817bcf48dd17fd48e048ad5d6534218846c55e9120fa1f2f3",
+  "index_version": "4545b461e0a91c661205cea4b4b0ade04a51afb79f94588b528fc488e58d3cbf",
   "dimensions": 384,
   "metric": "normalized inner product/cosine",
   "summary": {
@@ -24,29 +24,29 @@
       ],
       "retrieved": [
         {
-          "id": "upi-p2p-2026-0",
-          "score": 0.6884
+          "id": "card-transfer-2026-0",
+          "score": 0.697
         },
         {
-          "id": "card-transfer-2026-0",
-          "score": 0.6852
+          "id": "upi-p2p-2026-0",
+          "score": 0.6897
         },
         {
           "id": "card-pos-2026-0",
-          "score": 0.6655
+          "score": 0.6709
         },
         {
           "id": "upi-merchant-2026-0",
-          "score": 0.652
+          "score": 0.6662
         }
       ],
-      "hit_at_1": true,
+      "hit_at_1": false,
       "hit_at_4": true,
       "recall_at_4": 1.0,
-      "reciprocal_rank": 1.0,
+      "reciprocal_rank": 0.5,
       "citation_provenance_valid": true,
       "correct_abstention": null,
-      "duration_ms": 5917
+      "duration_ms": 491
     },
     {
       "id": "upi-historical",
@@ -58,19 +58,19 @@
       "retrieved": [
         {
           "id": "upi-p2p-2019-0",
-          "score": 0.6699
+          "score": 0.6344
         },
         {
           "id": "upi-merchant-2019-0",
-          "score": 0.6079
+          "score": 0.5808
         },
         {
           "id": "card-transfer-2019-0",
-          "score": 0.5818
+          "score": 0.5509
         },
         {
           "id": "card-pos-2019-0",
-          "score": 0.5564
+          "score": 0.5351
         }
       ],
       "hit_at_1": true,
@@ -91,19 +91,19 @@
       "retrieved": [
         {
           "id": "upi-merchant-2026-0",
-          "score": 0.7024
-        },
-        {
-          "id": "upi-p2p-2026-0",
-          "score": 0.5024
+          "score": 0.6798
         },
         {
           "id": "card-pos-2026-0",
-          "score": 0.499
+          "score": 0.5066
+        },
+        {
+          "id": "upi-p2p-2026-0",
+          "score": 0.4857
         },
         {
           "id": "atm-2026-0",
-          "score": 0.4413
+          "score": 0.4624
         }
       ],
       "hit_at_1": true,
@@ -124,19 +124,19 @@
       "retrieved": [
         {
           "id": "upi-merchant-2019-0",
-          "score": 0.6762
+          "score": 0.6678
         },
         {
           "id": "card-pos-2019-0",
-          "score": 0.6277
+          "score": 0.6229
         },
         {
           "id": "upi-p2p-2019-0",
-          "score": 0.5571
+          "score": 0.5561
         },
         {
-          "id": "card-transfer-2019-0",
-          "score": 0.5073
+          "id": "atm-2019-0",
+          "score": 0.4885
         }
       ],
       "hit_at_1": true,
@@ -145,7 +145,7 @@
       "reciprocal_rank": 1.0,
       "citation_provenance_valid": true,
       "correct_abstention": null,
-      "duration_ms": 14
+      "duration_ms": 12
     },
     {
       "id": "atm-current",
@@ -157,19 +157,19 @@
       "retrieved": [
         {
           "id": "atm-2026-0",
-          "score": 0.7612
+          "score": 0.7504
         },
         {
           "id": "card-pos-2026-0",
-          "score": 0.5669
+          "score": 0.5583
         },
         {
           "id": "card-transfer-2026-0",
-          "score": 0.5006
+          "score": 0.4899
         },
         {
           "id": "upi-merchant-2026-0",
-          "score": 0.4771
+          "score": 0.4814
         }
       ],
       "hit_at_1": true,
@@ -178,7 +178,7 @@
       "reciprocal_rank": 1.0,
       "citation_provenance_valid": true,
       "correct_abstention": null,
-      "duration_ms": 13
+      "duration_ms": 12
     },
     {
       "id": "atm-historical",
@@ -190,19 +190,19 @@
       "retrieved": [
         {
           "id": "atm-2019-0",
-          "score": 0.7657
+          "score": 0.763
         },
         {
           "id": "card-pos-2019-0",
-          "score": 0.5836
+          "score": 0.5914
         },
         {
           "id": "card-transfer-2019-0",
-          "score": 0.563
+          "score": 0.5825
         },
         {
           "id": "upi-p2p-2019-0",
-          "score": 0.5025
+          "score": 0.536
         }
       ],
       "hit_at_1": true,
@@ -222,29 +222,29 @@
       ],
       "retrieved": [
         {
-          "id": "upi-merchant-2026-0",
-          "score": 0.5155
+          "id": "card-pos-2026-0",
+          "score": 0.5183
         },
         {
-          "id": "card-pos-2026-0",
-          "score": 0.5048
+          "id": "upi-merchant-2026-0",
+          "score": 0.4941
         },
         {
           "id": "card-transfer-2026-0",
-          "score": 0.4731
+          "score": 0.4593
         },
         {
           "id": "atm-2026-0",
-          "score": 0.4005
+          "score": 0.4126
         }
       ],
-      "hit_at_1": false,
+      "hit_at_1": true,
       "hit_at_4": true,
       "recall_at_4": 1.0,
-      "reciprocal_rank": 0.5,
+      "reciprocal_rank": 1.0,
       "citation_provenance_valid": true,
       "correct_abstention": null,
-      "duration_ms": 7
+      "duration_ms": 5
     },
     {
       "id": "card-transfer",
@@ -256,19 +256,19 @@
       "retrieved": [
         {
           "id": "card-transfer-2026-0",
-          "score": 0.5906
+          "score": 0.6074
         },
         {
           "id": "card-pos-2026-0",
-          "score": 0.4069
-        },
-        {
-          "id": "upi-p2p-2026-0",
-          "score": 0.3442
+          "score": 0.4242
         },
         {
           "id": "atm-2026-0",
-          "score": 0.3394
+          "score": 0.3545
+        },
+        {
+          "id": "upi-p2p-2026-0",
+          "score": 0.3354
         }
       ],
       "hit_at_1": true,
@@ -277,7 +277,7 @@
       "reciprocal_rank": 1.0,
       "citation_provenance_valid": true,
       "correct_abstention": null,
-      "duration_ms": 12
+      "duration_ms": 4
     },
     {
       "id": "ombudsman",
@@ -289,15 +289,19 @@
       "retrieved": [
         {
           "id": "rbi-ios-2026-0",
-          "score": 0.7406
+          "score": 0.7307
         },
         {
           "id": "rbi-ios-2026-1",
-          "score": 0.365
+          "score": 0.3783
         },
         {
           "id": "card-pos-2026-1",
-          "score": 0.3015
+          "score": 0.3249
+        },
+        {
+          "id": "upi-p2p-2026-1",
+          "score": 0.2848
         }
       ],
       "hit_at_1": true,
@@ -319,11 +323,19 @@
       "retrieved": [
         {
           "id": "rbi-ios-2026-0",
-          "score": 0.6845
+          "score": 0.6791
         },
         {
           "id": "rbi-ios-2026-1",
-          "score": 0.3658
+          "score": 0.3748
+        },
+        {
+          "id": "card-pos-2026-1",
+          "score": 0.2893
+        },
+        {
+          "id": "atm-2026-1",
+          "score": 0.2849
         }
       ],
       "hit_at_1": true,
@@ -332,7 +344,7 @@
       "reciprocal_rank": 1.0,
       "citation_provenance_valid": true,
       "correct_abstention": null,
-      "duration_ms": 6
+      "duration_ms": 11
     },
     {
       "id": "weather",

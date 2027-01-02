@@ -2,6 +2,8 @@
 
 ## Current acceptance status
 
+Phase 13B follow-up: OCRService runs preprocessing and recognition as sequential disposable processes under one total deadline; the first exits before Tesseract starts, so native image buffers cannot remain resident alongside recognition. Upload admission bounds multipart buffering, and OCR/RAG share a native-work semaphore with retryable 429 responses. RGB/alpha/grayscale buffers are tiled; still WebP uses existing OpenCV after validation to avoid a retained animation canvas, with reliable EXIF and alpha preserved. Standard WebP headers are dimension-checked before allocation. Accepted formats, 4 MiB/12 MP limits, review and deadlines are preserved. Six-layout reevaluation remains 35/43 auto fields with zero false positives. See [Railway readiness](RAILWAY-DEPLOYMENT.md) for the stronger authenticated maximum-input measurements and pending Linux cgroup gate. Native Tesseract/private configuration were not changed.
+
 Phase 6 is complete, verified on 27 December 2026 with real Tesseract, local Firestore and a separate headless Chrome process. Uploads remain editable drafts until explicit confirmation. No fabricated recognition or production fallback is used. All services remain local and Phase 7 is not started.
 
 ## Flow and architecture
@@ -45,7 +47,7 @@ Keep the existing three terminals: root npm.cmd run emulators, backend .venv/Scr
 - POST /api/v1/ocr/extract: multipart file plus optional strategy auto/original/contrast/threshold. Returns text, per-line confidence, structured fields, attempt metrics, dimensions/format, selected strategy, warnings, requires_review=true and persisted=false.
 - 4 MiB image bytes; total multipart request capped at 4 MiB + 64 KiB before parsing, including streamed bodies. The route reads at most image limit + one byte and closes the upload.
 - Actual Pillow format must be PNG/JPEG/WebP regardless of filename/MIME. Still images only, at least 100×80, maximum 5000 per edge and 12 million pixels. Corrupt/truncated/decompression-bomb/unsupported images fail explicitly.
-- Two concurrent OCR workers, one Uvicorn worker. Each Tesseract pass has a four-second timeout; the complete disposable worker has a configurable 12-second default limit. Owned process trees are terminated on timeout. Excess concurrency returns 429; invalid images 422, unsupported 415, oversized 413, unavailable engine 503 and timeout 504.
+- One admitted OCR upload, one shared OCR/RAG native-work slot and one Uvicorn worker. Preprocessing exits before the recognition worker starts. Each Tesseract pass has a four-second timeout; both worker phases share a configurable 12-second total default limit, including startup. Parent-owned scratch and process trees are cleaned on timeout. Excess concurrency returns 429; invalid images 422, unsupported 415, oversized 413, unavailable engine 503 and timeout 504.
 - Browser OCR requests allow 20 seconds; normal API requests retain their five-second timeout. Multipart Content-Type is set by the browser, including its boundary.
 
 ## Preprocessing and parsing

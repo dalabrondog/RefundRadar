@@ -47,6 +47,9 @@ if sys.argv[1] == "seed":
     workspace = "test-export-" + uuid4().hex
     repo = repository(workspace)
     try:
+        # Warm the owned emulator's first RPC before testing two-second runtime
+        # transaction deadlines. This is a read of an absent test document only.
+        repo.root.get(timeout=15, retry=None)
         service = LedgerService(repo)
         service.create_transaction(CreateTransaction(operation_id=uuid4(), reference="EXPORT-" + uuid4().hex[:16], merchant="Synthetic restore proof", amount_paise=12345, method="UPI P2P", scenario="failed_with_debit", date="2026-12-18"))
         PROOF.write_text(json.dumps({"workspace": workspace, "snapshot": service.snapshot().model_dump(mode="json")}), encoding="utf-8")
@@ -102,6 +105,10 @@ elif sys.argv[1] == "verify":
             "REFUNDRADAR_AUTH_BROWSER_ORIGIN": "http://127.0.0.1:5176",
             "REFUNDRADAR_AUTH_BROWSER_API": "http://127.0.0.1:8013/api/v1",
             "REFUNDRADAR_AUTH_BROWSER_OUT": str(ROOT / ".tools/phase13/auth-browser")}
+        if os.environ.get("REFUNDRADAR_RESOURCE_VERIFY") == "1":
+            # Within supported configuration bounds, for a finite synthetic
+            # verification batch. Production defaults remain unchanged.
+            auth_env["REFUNDRADAR_EXPENSIVE_LIMIT_PER_MINUTE"] = "30"
         def auth_start(args, name, cwd):
             log = (OUT / (name + ".log")).open("w", encoding="utf-8")
             handles.append(log)
@@ -113,6 +120,28 @@ elif sys.argv[1] == "verify":
         auth_vite = auth_start(["node", ROOT / "frontend/node_modules/vite/bin/vite.js", "--host", "127.0.0.1", "--port", "5176", "--strictPort", "--bypass-lock"], "auth-vite", ROOT / "frontend")
         wait("http://127.0.0.1:5176", auth_vite)
         run(["node", "scripts/verify-auth-browser.mjs"], env=auth_env)
+        if os.environ.get("REFUNDRADAR_RESOURCE_VERIFY") == "1":
+            # Opt-in maximum-image workload on the already owned test service.
+            # Its data/emulators remain separate from the native Windows demo.
+            from concurrent.futures import ThreadPoolExecutor
+            from threading import Event
+            resource_out = ROOT / ".tools/container-verification/local"
+            resource_out.mkdir(parents=True, exist_ok=True)
+            stop = Event()
+            with ThreadPoolExecutor(max_workers=1) as sampler:
+                future = None
+                if os.name == "nt":
+                    from sample_process_tree import sample_windows_tree
+                    future = sampler.submit(sample_windows_tree, auth_api.pid, stop, resource_out / "phase.json")
+                try:
+                    run([sys.executable, ROOT / "scripts/verify-container-workload.py", "--api", "http://127.0.0.1:8013/api/v1",
+                         "--auth", "http://" + os.environ["REFUNDRADAR_TEST_AUTH_EMULATOR"], "--output", resource_out], env=env)
+                finally:
+                    stop.set()
+                    if future is not None:
+                        measured = future.result(timeout=10)
+                        (resource_out / "windows-memory.json").write_text(json.dumps(measured, indent=2))
+                        assert measured["peak_tree_rss_bytes"] < 400 * 1024 * 1024, "Windows whole-service target exceeded; inspect measured report"
         (OUT / "result.json").write_text(json.dumps({"passed": True, "actual_emulator_export_import": True,
             "backend_restart_persistence": True, "real_ocr": True, "real_local_rag": True,
             "real_auth_emulator": True, "authenticated_browser": True,

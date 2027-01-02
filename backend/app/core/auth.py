@@ -43,6 +43,14 @@ class FirebaseVerifier:
                 def get_credential(self):
                     return AnonymousCredentials()
             credential = EmulatorCredential()
+        elif settings.google_service_account_json.get_secret_value():
+            from firebase_admin import credentials
+            from app.core.cloud_credentials import server_credentials
+            cloud = server_credentials(settings)
+            class ServerCredential(credentials.Base):
+                def get_credential(self):
+                    return cloud
+            credential = ServerCredential()
         self.app = firebase_admin.initialize_app(credential=credential, options={"projectId": settings.auth_project}, name="refundradar-" + os.urandom(12).hex())
 
     def __call__(self, token):

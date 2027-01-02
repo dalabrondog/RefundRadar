@@ -77,6 +77,10 @@ try {
     await b.getByRole("heading",{level:1}).waitFor();
     if (route === "analytics") await b.getByRole("heading",{name:"Quarterly trend",exact:true}).waitFor();
     else await b.waitForFunction(() => !document.querySelector(".loading"));
+    if (route === "sandbox") {
+      await b.waitForFunction(() => [...document.querySelectorAll("button")].some(button => button.textContent === "Refresh sandbox" && !button.disabled));
+      await b.getByRole("heading", { name: "No sandbox orders", exact: true }).waitFor();
+    }
     for (const width of [375,768,1440]) { await b.setViewportSize({width,height:1000}); await capture(b,`${route || "overview"}-${width}`); }
   }
   report.checks.push("all eight authenticated routes at mobile/tablet/desktop without document overflow");

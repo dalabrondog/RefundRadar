@@ -1,0 +1,20 @@
+// Future configuration only. Do not apply until the owner approves deployment.
+// Railway's current IaC SDK: https://docs.railway.com/infrastructure-as-code/reference
+import { defineRailway, project, service, github } from "railway/iac";
+
+export default defineRailway(() => {
+  const api = service("RefundRadar API", {
+    source: github("dalabrondog/RefundRadar", { branch: "main" }),
+    build: {
+      builder: "DOCKERFILE",
+      dockerfilePath: "backend/Dockerfile",
+      watchPatterns: ["backend/**", "data/phonepe/**", "data/samples/**"],
+    },
+    start: "python scripts/serve.py",
+    healthcheck: "/api/v1/health",
+    healthcheckTimeout: 120,
+    replicas: 1,
+  });
+  // Configure sealed secrets privately. Applying this file must not overwrite them.
+  return project("RefundRadar", { variables: { managed: false }, resources: [api] });
+});

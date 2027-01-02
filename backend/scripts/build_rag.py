@@ -11,7 +11,8 @@ parser.add_argument("--download-model", action="store_true")
 args = parser.parse_args()
 if args.download_model:
     from huggingface_hub import snapshot_download
-    snapshot_download(MODEL, revision=REVISION, local_dir=ROOT / "model", allow_patterns=["config.json", "config_sentence_transformers.json", "modules.json", "sentence_bert_config.json", "special_tokens_map.json", "tokenizer.json", "tokenizer_config.json", "vocab.txt", "model.safetensors", "1_Pooling/config.json"])
+    from app.services.rag.encoder import ONNX_FILE
+    snapshot_download(MODEL, revision=REVISION, local_dir=ROOT / "model", allow_patterns=["config.json", "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json", ONNX_FILE])
 index = LocalIndex()
 index.build()
 print(f"Built {len(index.passages)} passages; 384-dimensional CPU embeddings; version {index.version}")

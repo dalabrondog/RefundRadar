@@ -244,6 +244,22 @@ def test_real_auth_emulator_and_firestore(monkeypatch):
                 with pytest.raises(DomainError) as error: first.quota(quota_key,2)
                 assert error.value.status_code == 429
                 first.client.collection('request_quotas').document(hashlib.sha256(quota_key.encode()).hexdigest()).delete()
+                # Two users share the global admission counter. Both atomic
+                # reservations must complete, rather than mutually timing out.
+                from concurrent.futures import ThreadPoolExecutor
+                concurrent_key = 'test-quota-concurrent-' + uuid4().hex
+                def reserve_for(uid):
+                    identity = principal.set(Principal(uid))
+                    try:
+                        first.quota(concurrent_key, 2)
+                    finally:
+                        principal.reset(identity)
+                with ThreadPoolExecutor(max_workers=2) as pool:
+                    list(pool.map(reserve_for, uids))
+                with pytest.raises(DomainError) as error:
+                    first.quota(concurrent_key, 2)
+                assert error.value.status_code == 429
+                first.client.collection('request_quotas').document(hashlib.sha256(concurrent_key.encode()).hexdigest()).delete()
             finally:
                 principal.reset(context)
             from firebase_admin import auth

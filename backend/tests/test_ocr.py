@@ -102,17 +102,18 @@ def test_worker_timeout_kills_owned_process_and_releases_slot(monkeypatch):
         service.extract(image_bytes())
     assert error.value.code == "ocr_timeout"
     assert kill.called
-    assert service.slots.acquire(False) and service.slots.acquire(False)
-    service.slots.release(); service.slots.release()
+    assert service.slots.acquire(False)
+    assert not service.slots.acquire(False)
+    service.slots.release()
 
 
 def test_concurrency_limit():
     service = OCRService(Settings(_env_file=None, storage_mode="memory"))
-    service.slots.acquire(); service.slots.acquire()
+    service.slots.acquire()
     with pytest.raises(DomainError) as error:
         service.extract(image_bytes())
     assert error.value.status_code == 429
-    service.slots.release(); service.slots.release()
+    service.slots.release()
 
 
 def test_disagreeing_passes_are_not_selected_as_certain(monkeypatch):

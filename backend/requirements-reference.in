@@ -1,0 +1,4 @@
+# Optional development-only reference for Phase 13B accuracy comparisons.
+# Never included in the deployment container. Install explicitly into a separate venv.
+-r requirements.in
+sentence-transformers==6.3.0

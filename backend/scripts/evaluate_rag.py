@@ -1,6 +1,7 @@
 """Real local embedding/retrieval metrics; no Gemini call and no mocked vectors."""
 from datetime import date
 import json
+import argparse
 from pathlib import Path
 import sys
 from time import perf_counter
@@ -11,6 +12,9 @@ from app.services.rag.assistant import canonical_topic
 from app.services.regulatory import load_catalog
 
 root = Path(__file__).resolve().parents[2] / "data/samples/rag"
+parser = argparse.ArgumentParser()
+parser.add_argument("--output", type=Path, default=root / "evaluation.json")
+args = parser.parse_args()
 cases = json.loads((root / "evaluation-cases.json").read_text())
 index = LocalIndex()
 sources = {s.id: s for s in load_catalog().sources}
@@ -28,5 +32,5 @@ positive = [r for r in rows if r["relevant"]]
 negative = [r for r in rows if not r["relevant"]]
 summary = {"answerable_cases": len(positive), "unanswerable_cases": len(negative), "hit_at_1": sum(r["hit_at_1"] for r in positive) / len(positive), "hit_at_4": sum(r["hit_at_4"] for r in positive) / len(positive), "recall_at_4": sum(r["recall_at_4"] for r in positive) / len(positive), "mrr_at_4": sum(r["reciprocal_rank"] for r in positive) / len(positive), "abstention_accuracy": sum(r["correct_abstention"] for r in negative) / len(negative), "retrieved_citation_provenance_valid": all(r["citation_provenance_valid"] for r in rows)}
 report = {"model": MODEL, "revision": REVISION, "index_version": index.version, "dimensions": 384, "metric": "normalized inner product/cosine", "summary": summary, "cases": rows, "limitations": "Small hand-labelled scoped dataset; not a general benchmark. Citation metric checks source/interval provenance, not semantic entailment. No Gemini generation was used in this evaluation."}
-(root / "evaluation.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
 print(json.dumps(summary, indent=2))

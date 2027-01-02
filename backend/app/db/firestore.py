@@ -10,6 +10,7 @@ from google.auth.credentials import AnonymousCredentials
 from google.cloud import firestore
 from google.api_core.exceptions import GoogleAPICallError, RetryError, DeadlineExceeded
 from app.core.config import Settings
+from app.core.cloud_credentials import server_credentials
 from app.db.repository import LedgerState
 from app.models.ledger import (
     Transaction,
@@ -61,7 +62,14 @@ class FirestoreLedgerRepository:
             if settings.storage_mode == "firestore":
                 os.environ["FIRESTORE_EMULATOR_HOST"] = self.settings.firestore_emulator_host
             try:
-                self.client = client or (firestore.Client(project=settings.firestore_project) if settings.storage_mode == "cloud" else firestore.Client(project="demo-refundradar", credentials=AnonymousCredentials()))
+                if client is not None:
+                    self.client = client
+                elif settings.storage_mode == "cloud":
+                    credential = server_credentials(settings)
+                    options = {"credentials": credential} if credential is not None else {}
+                    self.client = firestore.Client(project=settings.firestore_project, **options)
+                else:
+                    self.client = firestore.Client(project="demo-refundradar", credentials=AnonymousCredentials())
             finally:
                 if previous is None:
                     os.environ.pop("FIRESTORE_EMULATOR_HOST", None)
