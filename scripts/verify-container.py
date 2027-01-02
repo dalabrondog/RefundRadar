@@ -41,12 +41,15 @@ def main():
         values["events"] = {key: int(value) for key, value in events.items()}
         return values
     try:
-        # External emulator readiness is separate from backend cold startup.
-        probe = requests.get("http://127.0.0.1:8180/v1/projects/demo-refundradar/databases/(default)/documents/workspaces/test-container-readiness", timeout=20)
-        assert probe.status_code in {200, 404}, "Owned Firestore emulator is not ready"
         image_bytes = int(docker("image", "inspect", image, "--format", "{{.Size}}"))
         report["image_bytes"] = image_bytes
         assert image_bytes < 4_000_000_000, "Image exceeds conservative decimal 4 GB limit"
+        # An anonymous REST probe is subject to the intentional deny-all rules:
+        # 403 proves transport readiness, not database authorization. The real
+        # server SDK read/write/ownership checks below remain mandatory.
+        probe = requests.get("http://127.0.0.1:8180/v1/projects/demo-refundradar/databases/(default)/documents/workspaces/test-container-readiness", timeout=20)
+        report["emulator_readiness_status"] = probe.status_code
+        assert probe.status_code in {200, 403, 404}, "Owned Firestore emulator is not ready"
         env = {
             "PORT": "8079", "REFUNDRADAR_ENVIRONMENT": "test", "REFUNDRADAR_AUTH_MODE": "emulator",
             "REFUNDRADAR_STORAGE_MODE": "firestore", "REFUNDRADAR_FIRESTORE_EMULATOR_HOST": "127.0.0.1:8180",
