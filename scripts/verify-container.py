@@ -81,6 +81,7 @@ def main():
     try:
         image_bytes = int(docker("image", "inspect", image, "--format", "{{.Size}}"))
         report["image_bytes"] = image_bytes
+        report["image_id"] = docker("image", "inspect", image, "--format", "{{.Id}}")
         assert image_bytes < 4_000_000_000, "Image exceeds conservative decimal 4 GB limit"
         # An anonymous REST probe is subject to the intentional deny-all rules:
         # 403 proves transport readiness, not database authorization. The real
