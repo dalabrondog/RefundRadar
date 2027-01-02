@@ -32,8 +32,17 @@ jobs:
       - name: Install host test driver and isolated emulators
         run: |
           npm ci
+          npm ci --prefix frontend
           python -m pip install -c backend/requirements.txt requests Pillow
           node node_modules/firebase-tools/lib/bin/firebase.js setup:emulators:firestore
+      - name: Install headless browser for actual-container frontend journeys
+        timeout-minutes: 6
+        run: |
+          if [ -f /etc/apt/apt-mirrors.txt ]
+          then
+            printf '%s\n' 'https://archive.ubuntu.com/ubuntu' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          npx playwright install --with-deps chromium
       - name: Build actual production backend image, without publishing
         run: docker build --pull -f backend/Dockerfile -t refundradar-backend:verification .
       - name: Test real image at 400 MiB, one CPU, zero swap
@@ -47,5 +56,7 @@ jobs:
             .tools/container-verification/result.json
             .tools/container-verification/backend.log
             .tools/container-verification/workload/workload.json
+            .tools/container-verification/browser/result.json
+            .tools/container-verification/browser/*.png
           if-no-files-found: warn
           retention-days: 7

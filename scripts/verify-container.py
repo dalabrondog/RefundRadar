@@ -24,6 +24,44 @@ def docker(*args):
     return subprocess.check_output(["docker", *args], text=True, timeout=180).strip()
 
 
+def verify_browser(api):
+    """Real frontend browser journeys against THIS constrained backend image."""
+    origin = "http://127.0.0.1:5173"
+    folder = OUT / "browser"
+    folder.mkdir(exist_ok=True)
+    env = {**os.environ, "VITE_AUTH_MODE": "emulator", "VITE_FIREBASE_PROJECT_ID": "demo-refundradar",
+           "VITE_FIREBASE_AUTH_EMULATOR_URL": "http://127.0.0.1:9199", "VITE_API_BASE_URL": api,
+           "REFUNDRADAR_AUTH_BROWSER_ORIGIN": origin, "REFUNDRADAR_AUTH_BROWSER_API": api,
+           "REFUNDRADAR_AUTH_BROWSER_OUT": str(folder), "REFUNDRADAR_BROWSER_CHANNEL": "chromium"}
+    with (OUT / "vite.log").open("w") as log:
+        vite = subprocess.Popen(["node", ROOT / "frontend/node_modules/vite/bin/vite.js", "--host", "127.0.0.1",
+                                 "--port", "5173", "--strictPort"], cwd=ROOT / "frontend", env=env,
+                                stdout=log, stderr=subprocess.STDOUT)
+        try:
+            for _ in range(120):
+                assert vite.poll() is None, "Owned container-browser Vite exited"
+                try:
+                    if requests.get(origin, timeout=1).status_code == 200:
+                        break
+                except requests.RequestException:
+                    pass
+                time.sleep(.25)
+            else:
+                raise AssertionError("Owned frontend did not become ready")
+            subprocess.run(["node", "scripts/verify-auth-browser.mjs"], cwd=ROOT, env=env, check=True, timeout=180)
+            value = json.loads((folder / "result.json").read_text())
+            assert value.get("passed") and not value["pageErrors"] and not value["networkFailures"]
+            return {"passed": True, "backend": "actual constrained Docker image", "checks": value["checks"],
+                    "screenshots": len(value["screenshots"]), "page_errors": 0, "network_failures": 0}
+        finally:
+            vite.terminate()
+            try:
+                vite.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                vite.kill()
+                vite.wait(timeout=5)
+
+
 def main():
     assert sys.platform == "linux", "Linux Docker and cgroup v2 are required; Windows RSS is not a substitute"
     assert os.environ.get("REFUNDRADAR_TEST_EMULATOR") == "127.0.0.1:8180"
@@ -117,6 +155,8 @@ def main():
             assert report["ocr_strategies"][strategy]["correct"] >= baseline
             assert report["ocr_strategies"][strategy]["incorrect"] == 0 and report["ocr_strategies"][strategy]["false_positives"] == 0
         checkpoint("separate_process_ocr_evaluation")
+        report["browser"] = verify_browser(api)
+        checkpoint("actual_container_browser")
         report["peak_container_bytes"] = max(row["memory.peak"] for row in report["phases"])
         report["passed"] = True
     finally:

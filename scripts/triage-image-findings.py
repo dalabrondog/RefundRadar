@@ -8,6 +8,7 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 
 
@@ -35,6 +36,12 @@ def rows(report, tracker):
     for v in report["vulnerabilities"]:
         package, ident = v["PkgName"], v["VulnerabilityID"]
         source = v.get("SrcName") or package
+        # Binary/source names verified against packages.debian.org/trixie.
+        # Keep GCC's alias limited to the measured 14.x runtime packages.
+        if not v.get("SrcName"):
+            source = {"libgnutls30t64": "gnutls28", "libldap2": "openldap", "perl-base": "perl"}.get(package, source)
+            if package in {"gcc-14-base", "libatomic1", "libgcc-s1", "libgomp1", "libstdc++6"} and re.match(r"(?:\d+:)?14\.", v["InstalledVersion"]):
+                source = "gcc-14"
         candidates = vendor.get(ident, {})
         data = candidates.get(source, {})
         if not data and len(candidates) == 1 and package not in {"pillow", "pip"}:
@@ -52,6 +59,7 @@ def rows(report, tracker):
             "vendor_no_dsa_note": data.get("nodsa", ""),
             "vendor_source": "https://security-tracker.debian.org/tracker/" + ident if package not in {"pillow", "pip"} else v.get("PrimaryURL", ""),
             "scanner_source": v.get("PrimaryURL", ""),
+            "binary_source_metadata": "https://packages.debian.org/trixie/" + package,
             "exposure_review": exposure(package, source),
             "owner_decision": "UNAPPROVED; deployment remains blocked",
         }
